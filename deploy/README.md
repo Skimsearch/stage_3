@@ -265,7 +265,7 @@ java scripts/worker/AnalyzeWorkerLogs.java A-worker-2nodes-run04
 ### Old index versions (cleanup)
 A worker with the `index` role runs `VersionCleanup` in the background (`RETENTION_INTERVAL_SECONDS`).
 It keeps the published version N, the version just below it and every candidate above it, and deletes
-the rest: in design A the file `index-vN.db`, in design B the maps `postings-vN` and `books-vN`
+the rest: in design A the files index-vN.db and index-vN.manifest.json, in design B the maps `postings-vN` and `books-vN`
 (otherwise they stay in the RAM of the cluster for ever). Only one member cleans at a time. Each
 deletion is logged as `event=version-deleted`.
 
@@ -301,3 +301,5 @@ is not counted in the network columns.
 ### Tests
 `mvn -pl worker -am test` runs the tests of the task queue (claim, retries, lease expiry and reaper),
 the batching of index tasks, the configuration and the version cleanup.
+
+Worker events appear in both worker-<id>.log and stdout-<id>.log. Parse worker events (task-*, version-deleted...) from worker-<id>.log, and only Search events (access log, index-loaded, served-version-changed...) from stdout-<id>.log.
