@@ -26,6 +26,9 @@ def read_json(path):
 def discover_runs(root):
     rows = []
 
+    if not root.exists():
+        return rows
+
     for run_dir in sorted(root.iterdir()):
         if not run_dir.is_dir():
             continue
@@ -41,6 +44,10 @@ def discover_runs(root):
 
         freshness = read_json(
             run_dir / "freshness-summary.json"
+        )
+
+        indexing = read_json(
+            run_dir / "indexing-summary.json"
         )
 
         integrity = read_json(
@@ -79,11 +86,42 @@ def discover_runs(root):
             "timeouts":
                 load.get("timeouts"),
 
-            "mean_freshness_ms":
-                freshness.get("mean_freshness_ms"),
+            "mean_announced_to_visible_ms":
+                freshness.get(
+                    "mean_announced_to_visible_ms"
+                ),
 
-            "max_freshness_ms":
-                freshness.get("max_freshness_ms"),
+            "max_announced_to_visible_ms":
+                freshness.get(
+                    "max_announced_to_visible_ms"
+                ),
+
+            "mean_published_to_visible_ms":
+                freshness.get(
+                    "mean_published_to_visible_ms"
+                ),
+
+            "max_published_to_visible_ms":
+                freshness.get(
+                    "max_published_to_visible_ms"
+                ),
+
+            "clock_offset_ms":
+                freshness.get("clock_offset_ms"),
+
+            "indexing_books_per_second":
+                indexing.get(
+                    "indexing_books_per_second"
+                ),
+
+            "indexing_books_built":
+                indexing.get("books_built"),
+
+            "indexing_build_ms":
+                indexing.get("total_build_ms"),
+
+            "indexing_lock_wait_ms":
+                indexing.get("total_lock_wait_ms"),
 
             "datalake_integrity_ok":
                 integrity.get("integrity_ok"),
@@ -136,7 +174,9 @@ def write_markdown(path, rows):
         "p95_latency_ms",
         "errors",
         "timeouts",
-        "mean_freshness_ms",
+        "indexing_books_per_second",
+        "mean_announced_to_visible_ms",
+        "mean_published_to_visible_ms",
         "datalake_integrity_ok",
         "ab_equivalent",
     ]
@@ -180,7 +220,11 @@ def svg_bar_chart(rows, field, title, output):
     if not values:
         return
 
-    width = max(800, 100 + len(values) * 90)
+    width = max(
+        800,
+        100 + len(values) * 90
+    )
+
     height = 500
 
     left = 70
@@ -191,33 +235,56 @@ def svg_bar_chart(rows, field, title, output):
     chart_width = width - left - right
     chart_height = height - top - bottom
 
-    maximum = max(value for _, value in values)
+    maximum = max(
+        value
+        for _, value in values
+    )
 
     if maximum <= 0:
         maximum = 1
 
-    bar_width = chart_width / len(values) * 0.65
-    spacing = chart_width / len(values)
+    bar_width = (
+        chart_width / len(values) * 0.65
+    )
+
+    spacing = (
+        chart_width / len(values)
+    )
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}">'
+        ),
 
-        '<rect width="100%" height="100%" fill="white"/>',
+        (
+            '<rect width="100%" '
+            'height="100%" fill="white"/>'
+        ),
 
-        f'<text x="{width / 2}" y="30" '
-        f'text-anchor="middle" '
-        f'font-family="sans-serif" font-size="20">'
-        f'{title}</text>',
+        (
+            f'<text x="{width / 2}" y="30" '
+            f'text-anchor="middle" '
+            f'font-family="sans-serif" '
+            f'font-size="20">'
+            f'{title}</text>'
+        ),
 
-        f'<line x1="{left}" y1="{top}" '
-        f'x2="{left}" y2="{top + chart_height}" '
-        f'stroke="black"/>',
+        (
+            f'<line x1="{left}" y1="{top}" '
+            f'x2="{left}" '
+            f'y2="{top + chart_height}" '
+            f'stroke="black"/>'
+        ),
 
-        f'<line x1="{left}" y1="{top + chart_height}" '
-        f'x2="{left + chart_width}" y2="{top + chart_height}" '
-        f'stroke="black"/>',
+        (
+            f'<line x1="{left}" '
+            f'y1="{top + chart_height}" '
+            f'x2="{left + chart_width}" '
+            f'y2="{top + chart_height}" '
+            f'stroke="black"/>'
+        ),
     ]
 
     for i, (label, value) in enumerate(values):
@@ -229,20 +296,27 @@ def svg_bar_chart(rows, field, title, output):
         )
 
         bar_height = (
-            value / maximum * chart_height
+            value / maximum
+            * chart_height
         )
 
-        y = top + chart_height - bar_height
+        y = (
+            top
+            + chart_height
+            - bar_height
+        )
 
         parts.append(
-            f'<rect x="{x:.2f}" y="{y:.2f}" '
+            f'<rect x="{x:.2f}" '
+            f'y="{y:.2f}" '
             f'width="{bar_width:.2f}" '
             f'height="{bar_height:.2f}" '
             f'fill="steelblue"/>'
         )
 
         parts.append(
-            f'<text x="{x + bar_width / 2:.2f}" '
+            f'<text '
+            f'x="{x + bar_width / 2:.2f}" '
             f'y="{y - 5:.2f}" '
             f'text-anchor="middle" '
             f'font-family="sans-serif" '
@@ -254,8 +328,10 @@ def svg_bar_chart(rows, field, title, output):
         ty = top + chart_height + 15
 
         parts.append(
-            f'<text x="{tx:.2f}" y="{ty:.2f}" '
-            f'transform="rotate(55 {tx:.2f} {ty:.2f})" '
+            f'<text x="{tx:.2f}" '
+            f'y="{ty:.2f}" '
+            f'transform="rotate(55 '
+            f'{tx:.2f} {ty:.2f})" '
             f'text-anchor="start" '
             f'font-family="sans-serif" '
             f'font-size="10">'
@@ -273,7 +349,9 @@ def svg_bar_chart(rows, field, title, output):
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Aggregate SkimSearch experiment results"
+        description=(
+            "Aggregate SkimSearch experiment results"
+        )
     )
 
     parser.add_argument(
@@ -297,10 +375,12 @@ def main():
     if not rows:
         raise SystemExit(
             "No experiment runs found. "
-            "Expected run IDs such as A-baseline-n2-r01."
+            "Expected run IDs such as "
+            "A-baseline-n2-r01."
         )
 
     out = Path(args.out)
+
     out.mkdir(
         parents=True,
         exist_ok=True
@@ -332,13 +412,32 @@ def main():
 
     svg_bar_chart(
         rows,
-        "mean_freshness_ms",
-        "Mean index freshness (ms)",
-        out / "freshness.svg"
+        "mean_announced_to_visible_ms",
+        "Candidate announced to visible (ms)",
+        out / "announced-freshness.svg"
     )
 
-    print(f"Runs aggregated: {len(rows)}")
-    print(f"Output directory: {out}")
+    svg_bar_chart(
+        rows,
+        "mean_published_to_visible_ms",
+        "Published to visible (ms)",
+        out / "published-freshness.svg"
+    )
+
+    svg_bar_chart(
+        rows,
+        "indexing_books_per_second",
+        "Indexing throughput (books/s)",
+        out / "indexing-rate.svg"
+    )
+
+    print(
+        f"Runs aggregated: {len(rows)}"
+    )
+
+    print(
+        f"Output directory: {out}"
+    )
 
 
 if __name__ == "__main__":
