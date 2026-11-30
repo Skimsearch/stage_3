@@ -53,7 +53,7 @@ public final class WorkerLoop implements AutoCloseable {
             }
         }, config.leaseRenewMs(), config.leaseRenewMs(), TimeUnit.MILLISECONDS);
 
-        // 2. Reaper distribuido en todos los nodos
+        // 2. Distributed reaper: every worker runs it
         this.maintenanceExecutor.scheduleAtFixedRate(() -> {
             if (running.get()) {
                 try {
