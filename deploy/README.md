@@ -34,37 +34,38 @@ flowchart TB
     end
 
     subgraph Cluster["SkimSearch Distributed Cluster (Lab Network / TCP-IP)"]
-        subgraph Node1["Worker Node 1 (WORKER_ID=w1 | ROLES=crawl,index)"]
+        subgraph Node1["Worker Node 1 (WORKER_ID=w1 | ROLES=crawl,index | INDEX_DESIGN=A)"]
             W1Loop["WorkerLoop + Reaper"]
             Crawl1["Ingestion Role<br/>(BatchingTaskSink)"]
-            Index1["Indexing Role<br/>(VersionedIndexingService)"]
+            Index1["Indexing Role<br/>(IndexBuilders: design A,<br/>one SQLite file per version)"]
+            Clean1["VersionCleanup<br/>(deletes index-vN.db older than N-1)"]
             HZ1["Hazelcast Member (:5701)"]
             W1Loop --> Crawl1
             W1Loop --> Index1
         end
 
-        subgraph Node2["Worker Node 2 (WORKER_ID=w2 | ROLES=search)"]
-            Search2["Search Role (:7003)<br/>(VersionedIndex + local SQLite)"]
+        subgraph Node2["Worker Node 2 (WORKER_ID=w2 | ROLES=search | INDEX_DESIGN=A)"]
+            Search2["Search Role (:7003)<br/>(SQLite reader on a local copy)"]
             Local2[("LOCAL_DIR<br/>Active SQLite copy")]
             HZ2["Hazelcast Member (:5702)"]
             Search2 --> Local2
         end
 
-        subgraph Node3["Worker Node 3 (WORKER_ID=w3 | ROLES=search)"]
-            Search3["Search Role (:7004)<br/>(VersionedIndex + local SQLite)"]
+        subgraph Node3["Worker Node 3 (WORKER_ID=w3 | ROLES=search | INDEX_DESIGN=A)"]
+            Search3["Search Role (:7004)<br/>(SQLite reader on a local copy)"]
             Local3[("LOCAL_DIR<br/>Active SQLite copy")]
             HZ3["Hazelcast Member (:5703)"]
             Search3 --> Local3
         end
 
-        HZ1 <-->|"Cluster 'skimsearch'<br/>Queues: pending-ingest, pending-index<br/>Maps: inflight, leases(TTL), index-meta"| HZ2
+        HZ1 <-->|"Cluster 'skimsearch'<br/>Queues: tasks-pending-ingest, tasks-pending-index<br/>Maps: tasks-data, tasks-inflight, task-leases (TTL), tasks-done, tasks-failed<br/>index-meta, index-versions, search-loaded, index-locks"| HZ2
         HZ2 <--> HZ3
         HZ1 <--> HZ3
     end
 
     subgraph SharedStorage["Shared Network Storage (NFS / SMB / MinIO)"]
         Datalake[("DATALAKE_DIR<br/>Complete books")]
-        SharedIdx[("SHARED_INDEX_DIR<br/>index-v1.db, index-v2.db...")]
+        SharedIdx[("SHARED_INDEX_DIR<br/>index-v1.db, index-v2.db...<br/>published-version.txt")]
     end
 
     Nginx -->|HTTP Load Balancing| Search2
@@ -75,6 +76,7 @@ flowchart TB
     Crawl1 -->|Writes books| Datalake
     Index1 -->|Reads books| Datalake
     Index1 -->|Publishes new .db version| SharedIdx
+    Clean1 -->|Deletes old versions| SharedIdx
     SharedIdx -.->|Downloads published version| Local2
     SharedIdx -.->|Downloads published version| Local3
 ```
@@ -86,45 +88,49 @@ flowchart TB
     Client([HTTP Client]) -->|GET /search, /books/id| Nginx
 
     subgraph GatewayNode["Gateway Node"]
-        Nginx["Nginx Reverse Proxy"]
-        ConsulSrv["Consul Server + consul-template"]
+        Nginx["Nginx Reverse Proxy<br/>(proxy_next_upstream http_503)"]
+        ConsulSrv["Consul Server + consul-template<br/>(Health check: GET /health/ready)"]
         ConsulSrv -.->|Updates upstream| Nginx
     end
 
     subgraph Cluster["SkimSearch Distributed Cluster (Hazelcast Shared RAM)"]
-        subgraph Node1["Worker Node 1 (WORKER_ID=w1 | ROLES=crawl,index)"]
-            Crawl1["Ingestion Role"]
-            Index1["Indexing Role<br/>(Distributed Index Writer)"]
-            HZ1["Hazelcast Member (:5701)<br/>Index RAM Partitions"]
+        subgraph Node1["Worker Node 1 (WORKER_ID=w1 | ROLES=crawl,index | INDEX_DESIGN=B)"]
+            Crawl1["Ingestion Role<br/>(BatchingTaskSink)"]
+            Index1["Indexing Role<br/>(IndexBuilders: design B,<br/>writes postings-vN and books-vN)"]
+            Clean1["VersionCleanup<br/>(destroys the maps of versions older than N-1)"]
+            HZ1["Hazelcast Member (:5701)<br/>Index RAM partitions + 1 backup"]
         end
 
-        subgraph Node2["Worker Node 2 (WORKER_ID=w2 | ROLES=search)"]
-            Search2["Search Role (:7003)<br/>(DistributedIndexReader)"]
-            HZ2["Hazelcast Member (:5702)<br/>Index RAM Partitions"]
+        subgraph Node2["Worker Node 2 (WORKER_ID=w2 | ROLES=search | INDEX_DESIGN=B)"]
+            Search2["Search Role (:7003)<br/>(HazelcastIndexReader, pinned version)"]
+            HZ2["Hazelcast Member (:5702)<br/>Index RAM partitions + 1 backup"]
         end
 
-        subgraph Node3["Worker Node 3 (WORKER_ID=w3 | ROLES=search)"]
-            Search3["Search Role (:7004)<br/>(DistributedIndexReader)"]
-            HZ3["Hazelcast Member (:5703)<br/>Index RAM Partitions"]
+        subgraph Node3["Worker Node 3 (WORKER_ID=w3 | ROLES=search | INDEX_DESIGN=B)"]
+            Search3["Search Role (:7004)<br/>(HazelcastIndexReader, pinned version)"]
+            HZ3["Hazelcast Member (:5703)<br/>Index RAM partitions + 1 backup"]
         end
 
-        HZ1 <-->|"Automatic Partitioning + Backups<br/>IMap: inverted-index, book-metadata<br/>Task queues and leases"| HZ2
+        HZ1 <-->|"Partitions + 1 backup<br/>postings-v{N} (term to int[] pairs), books-v{N} (bookId to JSON)<br/>index-meta, index-versions, search-loaded<br/>Task queues and leases"| HZ2
         HZ2 <--> HZ3
         HZ1 <--> HZ3
     end
 
     Datalake[("DATALAKE_DIR<br/>Shared document folder")]
+    Marker[("SHARED_INDEX_DIR/design-b<br/>published-version.txt")]
 
     Nginx --> Search2
     Nginx --> Search3
-    Search2 -.->|/health/ready| ConsulSrv
-    Search3 -.->|/health/ready| ConsulSrv
+    Search2 -.->|Registration + /health/ready| ConsulSrv
+    Search3 -.->|Registration + /health/ready| ConsulSrv
 
     Crawl1 -->|Saves documents| Datalake
     Index1 -->|Reads documents| Datalake
-    Index1 -->|Writes postings and metadata| HZ1
-    Search2 -->|Remote RAM queries| HZ2
-    Search3 -->|Remote RAM queries| HZ3
+    Index1 -->|Writes postings and books| HZ1
+    Index1 -->|Keeps the published number<br/>(survives a full restart)| Marker
+    Clean1 -->|Destroys old maps| HZ1
+    Search2 -->|Reads maps of one version| HZ2
+    Search3 -->|Reads maps of one version| HZ3
 ```
 
 ---
@@ -185,6 +191,7 @@ Produces the self-contained executable JAR at `worker/target/worker.jar`.
 | `INDEX_BATCH_FLUSH_MS` | No | `3000` | Max wait time (ms) before flushing a partial `index` batch. |
 | `SEED_BOOKS` | No | *(empty)* | Optional list of initial book IDs to enqueue as `ingest` tasks on startup. |
 | `INDEX_DESIGN` | No | `A` | Index design to use. Allowed values: `A` or `B`. **Must be the same across all workers.** |
+| `RETENTION_INTERVAL_SECONDS` | No | `30` | Every how many seconds a worker with the `index` role deletes the index versions that are no longer needed (design A: files; design B: maps). `0` disables it. |
 
 
 ---
@@ -254,3 +261,43 @@ To generate the **worker × task matrix** and compute **failover reclaim times**
 ```bash
 java scripts/worker/AnalyzeWorkerLogs.java A-worker-2nodes-run04
 ```
+
+### Old index versions (cleanup)
+A worker with the `index` role runs `VersionCleanup` in the background (`RETENTION_INTERVAL_SECONDS`).
+It keeps the published version N, the version just below it and every candidate above it, and deletes
+the rest: in design A the file `index-vN.db`, in design B the maps `postings-vN` and `books-vN`
+(otherwise they stay in the RAM of the cluster for ever). Only one member cleans at a time. Each
+deletion is logged as `event=version-deleted`.
+
+### Where the data lives and how the cluster rebalances
+`PlacementTool` joins the cluster as a client (it owns no partitions) and asks every member for the
+entries it owns and the entries it keeps as backup. The workers must run a `worker.jar` that contains it.
+
+```powershell
+# Snapshot: partitions per member, entries and MB owned / as backup
+.\scripts\placement.ps1 -Addresses 192.168.1.10:5701,192.168.1.11:5701
+
+# Rebalance measurement: leave it running, then start or stop a worker
+.\scripts\placement.ps1 -Addresses 192.168.1.10:5701 -Watch -RunId B-worker-3nodes-run01
+```
+
+With `-Watch`, when the number of members changes it prints `event=membership-change` and later
+`event=rebalance-done` with `partitionsBalancedMs` (every member owns its share of the partitions and
+the primary entries are complete again) and `backupsRestoredMs` (the backups are complete again, so the
+cluster is safe). Both are counted from the first sample that saw the change, so they carry an error of
+about one sampling interval (`-IntervalMs`, 500 by default). The samples go to `logs/<RunId>/placement.csv`.
+
+### CPU, memory and network per node
+Run on every lab computer, with the same RunId as the workers:
+
+```powershell
+.\scripts\monitor-node.ps1 -RunId B-worker-3nodes-run01
+```
+
+It writes `logs/<RunId>/resources-<COMPUTERNAME>.csv` (machine CPU, memory used, network KB/s, and the CPU
+and memory of the worker JVMs). Traffic between two workers on the same computer goes through loopback and
+is not counted in the network columns.
+
+### Tests
+`mvn -pl worker -am test` runs the tests of the task queue (claim, retries, lease expiry and reaper),
+the batching of index tasks, the configuration and the version cleanup.
