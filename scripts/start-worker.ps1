@@ -54,9 +54,25 @@ if (-not (Test-Path $jarPath)) {
 }
 
 if ($Background) {
-    $proc = Start-Process -FilePath "java" -ArgumentList "-Dworker.id=$WorkerId", "-jar", $jarPath -PassThru -WindowStyle Hidden
-    New-Item -ItemType Directory -Force -Path "logs/$RunId" | Out-Null
-    $proc.Id | Out-File -FilePath "logs/$RunId/pid-$WorkerId.txt" -Encoding ascii
+    $logDir = "logs/$RunId"
+    New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+
+    # Search writes its events to stdout and Hazelcast writes to stderr. Start-Process truncates
+    # the file on every start, so keep the previous one when a worker is restarted.
+    $stdout = "$logDir/stdout-$WorkerId.log"
+    $stderr = "$logDir/stderr-$WorkerId.log"
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    foreach ($f in @($stdout, $stderr)) {
+        if (Test-Path $f) {
+            Rename-Item -Path $f -NewName ((Split-Path $f -Leaf) -replace '\.log$', "-$stamp.log")
+        }
+    }
+
+    $proc = Start-Process -FilePath "java" `
+        -ArgumentList "-Dworker.id=$WorkerId", "-jar", $jarPath `
+        -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    $proc.Id | Out-File -FilePath "$logDir/pid-$WorkerId.txt" -Encoding ascii
     Write-Host "Worker '$WorkerId' arrancado en segundo plano (roles=$Roles, hzPort=$HzPort)" -ForegroundColor Cyan
 } else {
     java "-Dworker.id=$WorkerId" -jar $jarPath
