@@ -36,6 +36,10 @@ def discover_runs(root):
         match = RUN_RE.match(run_dir.name)
 
         if not match:
+            print(
+                f"WARNING: skipping results directory with "
+                f"invalid run ID: {run_dir.name}"
+            )
             continue
 
         load = read_json(

@@ -85,24 +85,55 @@ experiment metadata.
 
 ## Baseline procedure
 
+Performance and correctness measurements must use a stable corpus.
+
+### Performance run
+
 1. Start all cluster nodes.
 2. Confirm Hazelcast membership.
 3. Confirm required service replicas.
 4. Confirm Search readiness through the gateway.
-5. Confirm the fixed corpus is indexed.
-6. Generate or verify expected Search results.
-7. Verify clock synchronization or record the clock offset.
-8. Start resource monitoring.
-9. Start Search load generation.
-10. Record the warm-up period.
-11. Record the measurement window.
-12. Trigger or observe index builds/publications needed for freshness
-    measurements.
-13. Measure indexing throughput.
-14. Measure freshness.
-15. Run integrity checks.
-16. Stop the run.
-17. Preserve all raw logs and measurements.
+5. Confirm the fixed corpus is completely indexed.
+6. Generate or verify the fixed expected Search results.
+7. Do not publish additional books or index versions during the measured load window.
+8. Verify clock synchronization or record the clock offset.
+9. Start resource monitoring.
+10. Start Search load generation.
+11. Complete the warm-up period.
+12. Record the measurement window.
+13. Run integrity checks.
+14. Stop the run.
+15. Preserve all raw logs and measurements.
+
+The performance run is used for:
+
+- correct queries/s;
+- requests/s;
+- mean, p95 and maximum Search latency;
+- errors and timeouts;
+- resource consumption;
+- integrity under a fixed logical corpus.
+
+### Freshness and indexing run
+
+Freshness and indexing throughput are measured in a separate run, or outside
+the performance measurement window.
+
+1. Start from a known indexed baseline.
+2. Start Search requests so version visibility can be observed.
+3. Add or make ready the controlled set of documents for the experiment.
+4. Record index-build-finished.
+5. Record index-candidate-announced.
+6. Record index-version-published.
+7. Continue Search traffic until all replicas have converged on the new version.
+8. Measure indexing throughput.
+9. Measure candidate-announced -> visibility.
+10. Measure published -> visibility.
+11. Measure full replica convergence.
+12. Preserve the Indexing, Search and gateway logs.
+
+Correct queries/s from this run must not be compared against the fixed expected
+results once the logical corpus has changed.
 
 ## Search workload
 
