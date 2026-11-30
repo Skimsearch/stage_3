@@ -1,10 +1,5 @@
 package com.skimsearch.worker;
 
-import com.hazelcast.core.HazelcastInstance;
-import com.hazelcast.map.IMap;
-import com.skimsearch.common.HazelcastNames;
-import com.skimsearch.indexing.VersionRetention;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,10 +9,15 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.map.IMap;
+import com.skimsearch.common.HazelcastNames;
+import com.skimsearch.indexing.VersionRetention;
+
 /**
  * Deletes the index versions that {@link VersionRetention} says are no longer needed.
  *
- * Design A: removes the file index-v{N}.db from the shared index folder.
+ * Design A: removes the files index-v{N}.db and index-v{N}.manifest.json from the shared index folder.
  * Design B: destroys the maps postings-v{N} and books-v{N}, so their RAM is released.
  * In both designs the manifest of the version is removed from "index-versions" last, so a run
  * that fails half way is retried by the next one.
@@ -102,6 +102,8 @@ public final class VersionCleanup implements AutoCloseable {
                 hz.getMap(HazelcastNames.booksMap(version)).destroy();
             } else {
                 Files.deleteIfExists(indexDir.resolve("index-v" + version + ".db"));
+                // restore() would put the version back into index-versions after a Hazelcast restart
+                Files.deleteIfExists(indexDir.resolve("index-v" + version + ".manifest.json"));
             }
             hz.<Long, String>getMap(HazelcastNames.VERSIONS_MAP).remove(version);
             logger.log("version-deleted", "version", version, "design", designB ? "B" : "A");

@@ -1,13 +1,5 @@
 package com.skimsearch.worker;
 
-import com.hazelcast.core.HazelcastInstance;
-import com.hazelcast.map.IMap;
-import com.skimsearch.common.HazelcastNames;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,9 +10,17 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.map.IMap;
+import com.skimsearch.common.HazelcastNames;
 
 class VersionCleanupTest {
 
@@ -54,6 +54,7 @@ class VersionCleanupTest {
 
     private void announceDesignA(long version) throws IOException {
         Files.writeString(tmp.resolve("index-v" + version + ".db"), "db" + version);
+        Files.writeString(tmp.resolve("index-v" + version + ".manifest.json"), "{}");
         versions.put(version, "{}");
     }
 
@@ -89,6 +90,9 @@ class VersionCleanupTest {
         assertFalse(Files.exists(tmp.resolve("index-v1.db")));
         assertTrue(Files.exists(tmp.resolve("index-v2.db")));
         assertTrue(Files.exists(tmp.resolve("index-v3.db")));
+        assertFalse(Files.exists(tmp.resolve("index-v1.manifest.json")));
+        assertTrue(Files.exists(tmp.resolve("index-v2.manifest.json")));
+        assertTrue(Files.exists(tmp.resolve("index-v3.manifest.json")));
         assertEquals(Set.of(2L, 3L), new TreeSet<>(versions.keySet()));
     }
 
