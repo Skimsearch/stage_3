@@ -9,7 +9,7 @@ from pathlib import Path
 
 RUN_RE = re.compile(
     r"^(?P<design>[AB])-"
-    r"(?P<scenario>baseline|fault1|fault2|fault3)-"
+    r"(?P<scenario>baseline|fault1|fault2|fault3|freshness)-"
     r"n(?P<nodes>\d+)-"
     r"r(?P<repetition>\d+)$"
 )
@@ -110,6 +110,21 @@ def discover_runs(root):
                     "max_published_to_visible_ms"
                 ),
 
+            "mean_announced_to_converged_ms":
+                freshness.get(
+                    "mean_announced_to_converged_ms"
+                ),
+
+            "max_announced_to_converged_ms":
+                freshness.get(
+                    "max_announced_to_converged_ms"
+                ),
+
+            "mean_published_to_converged_ms":
+                freshness.get(
+                    "mean_published_to_converged_ms"
+                ),
+
             "clock_offset_ms":
                 freshness.get("clock_offset_ms"),
 
@@ -117,6 +132,14 @@ def discover_runs(root):
                 indexing.get(
                     "indexing_books_per_second"
                 ),
+
+            "indexing_books_per_second_no_rebuild":
+                indexing.get(
+                    "indexing_books_per_second_excluding_rebuilds"
+                ),
+
+            "indexing_rebuild_builds":
+                indexing.get("rebuild_builds"),
 
             "indexing_books_built":
                 indexing.get("books_built"),
@@ -181,6 +204,7 @@ def write_markdown(path, rows):
         "indexing_books_per_second",
         "mean_announced_to_visible_ms",
         "mean_published_to_visible_ms",
+        "mean_announced_to_converged_ms",
         "datalake_integrity_ok",
         "ab_equivalent",
     ]
@@ -426,6 +450,13 @@ def main():
         "mean_published_to_visible_ms",
         "Published to visible (ms)",
         out / "published-freshness.svg"
+    )
+
+    svg_bar_chart(
+        rows,
+        "mean_announced_to_converged_ms",
+        "Candidate announced to converged (ms)",
+        out / "announced-converged.svg"
     )
 
     svg_bar_chart(
