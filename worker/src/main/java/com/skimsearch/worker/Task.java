@@ -5,7 +5,7 @@ import java.util.List;
 
 public final class Task {
     private String id;
-    private String type; // "ingest" o "index"
+    private String type; // "ingest" or "index"
     private List<Integer> bookIds;
     private int attempts;
     private int maxAttempts;

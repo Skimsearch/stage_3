@@ -54,6 +54,7 @@ public final class WorkerMain {
 
         CrawlingRole crawlingRole = null;
         IndexingRole indexingRole = null;
+        VersionCleanup versionCleanup = null;
 
         if (config.roles().contains("search")) {
             SearchMain.start(SearchConfig.fromEnvironment(), hz);
@@ -71,6 +72,11 @@ public final class WorkerMain {
                     Duration.ofSeconds(1),
                     HazelcastBuildLock.of(hz)
             );
+
+            long retentionSeconds = Long.parseLong(
+                    System.getenv().getOrDefault("RETENTION_INTERVAL_SECONDS", "30"));
+            versionCleanup = new VersionCleanup(hz, design, indexDir, logger);
+            versionCleanup.start(retentionSeconds * 1000);     // 0 = disabled
 
             logger.log("role-started", "role", "index", "design", design);
         }
@@ -90,7 +96,7 @@ public final class WorkerMain {
             );
         }
 
-        // Sembrado idempotente opcional por variable SEED_BOOKS (ej. "1342,11,84,2701")
+        // Optional idempotent seeding from SEED_BOOKS (e.g. "1342,11,84,2701")
         for (int bookId : config.seedBooks()) {
             taskSink.submitIngest(bookId);
         }
@@ -101,6 +107,7 @@ public final class WorkerMain {
         CountDownLatch shutdownLatch = new CountDownLatch(1);
         AtomicBoolean stopped = new AtomicBoolean(false);
         IndexingRole finalIndexingRole = indexingRole;
+        VersionCleanup finalVersionCleanup = versionCleanup;
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (!stopped.compareAndSet(false, true)) {
@@ -109,6 +116,10 @@ public final class WorkerMain {
             logger.log("worker-stopping");
             workerLoop.close();
             taskSink.close();
+
+            if (finalVersionCleanup != null) {
+                finalVersionCleanup.close();
+            }
 
             if (finalIndexingRole != null) {
                 try {
