@@ -50,8 +50,7 @@ foreach ($t in $tools) {
     Say ("   ok       " + $t.Name + "  " + $out) "Green"
 }
 Say "   (python or py is enough; consul, consul-template and nginx only on the gateway machine," "Gray"
-Say "    consul also on every worker machine; mvn only if you build here)" "Gray"
-
+Say "    mvn only if you build here)" "Gray"
 Say "-- Built jars" "Cyan"
 foreach ($jar in @("worker/target/worker.jar", "index/target/index-1.0.0.jar", "search/target/search-1.0.0.jar")) {
     if (Test-Path $jar) { Say ("   ok       " + $jar) "Green" } else { Say ("   MISSING  " + $jar) "Yellow" }
