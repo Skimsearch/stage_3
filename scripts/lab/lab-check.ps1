@@ -17,6 +17,18 @@ param(
 )
 
 $lines = New-Object System.Collections.Generic.List[string]
+
+# Test-NetConnection waits ~21 s for every port a firewall drops; this gives up after 1 s
+function Test-Port([string]$hostName, [int]$port) {
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $client.ConnectAsync($hostName, $port).Wait(1000) -and $client.Connected
+    } catch {
+        $false
+    } finally {
+        $client.Close()
+    }
+}
 function Say([string]$text, [string]$color = "White") {
     Write-Host $text -ForegroundColor $color
     $lines.Add($text)
@@ -24,10 +36,20 @@ function Say([string]$text, [string]$color = "White") {
 
 Say "== $env:COMPUTERNAME  $((Get-Date).ToUniversalTime().ToString('o'))" "Cyan"
 
-Say "-- IPv4 addresses (use one of these for -HzPublicAddress and -SearchAdvertiseHost)" "Cyan"
+Say "-- IPv4 addresses" "Cyan"
+# the adapter with a default gateway is the real network; others (e.g. VirtualBox 192.168.56.1) are not
+$main = (Get-NetIPConfiguration -ErrorAction SilentlyContinue |
+    Where-Object { $_.IPv4DefaultGateway -ne $null -and $_.NetAdapter.Status -eq "Up" } |
+    Select-Object -First 1).IPv4Address.IPAddress
 Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
     Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } |
-    ForEach-Object { Say ("   " + $_.IPAddress + "  (" + $_.InterfaceAlias + ")") }
+    ForEach-Object {
+        if ($_.IPAddress -eq $main) {
+            Say ("   " + $_.IPAddress + "  (" + $_.InterfaceAlias + ")  <- use this one for -HzPublicAddress and -SearchAdvertiseHost") "Green"
+        } else {
+            Say ("   " + $_.IPAddress + "  (" + $_.InterfaceAlias + ")  (no default gateway: not the lab network)") "Gray"
+        }
+    }
 
 Say "-- Tools" "Cyan"
 $tools = @(
@@ -49,11 +71,11 @@ foreach ($t in $tools) {
     $out = (& $t.Name @($t.Args) 2>&1 | Select-Object -First 1) -join " "
     Say ("   ok       " + $t.Name + "  " + $out) "Green"
 }
-Say "   (python or py is enough; consul, consul-template and nginx only on the gateway machine," "Gray"
-Say "    consul also on every worker machine; mvn only if you build here)" "Gray"
+Say "   (python or py is enough; consul, consul-template and nginx only on the gateway machine;" "Gray"
+Say "    mvn only if you build here)" "Gray"
 
 Say "-- Built jars" "Cyan"
-foreach ($jar in @("worker/target/worker.jar", "index/target/index-1.0.0.jar", "search/target/search-1.0.0.jar")) {
+foreach ($jar in @("worker/target/worker.jar")) {    # the only jar the lab runs need
     if (Test-Path $jar) { Say ("   ok       " + $jar) "Green" } else { Say ("   MISSING  " + $jar) "Yellow" }
 }
 
@@ -61,7 +83,7 @@ if ($Peers.Count -gt 0) {
     Say "-- Ports of the other machines (a port is only open once its service runs there)" "Cyan"
     foreach ($peer in $Peers) {
         foreach ($port in $Ports) {
-            $ok = Test-NetConnection -ComputerName $peer -Port $port -InformationLevel Quiet -WarningAction SilentlyContinue
+            $ok = Test-Port $peer $port
             $state = if ($ok) { "open  " } else { "CLOSED" }
             $color = if ($ok) { "Green" } else { "Yellow" }
             Say ("   " + $state + " " + $peer + ":" + $port) $color

@@ -79,9 +79,9 @@ if ($ShareFolder -ne "") {
         }
         # the share permission is not enough: the folder itself must also let everyone write
         icacls $ShareFolder /grant "*S-1-1-0:(OI)(CI)F" /T | Out-Null
-        $ip = (Get-NetIPAddress -AddressFamily IPv4 |
-            Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } |
-            Select-Object -First 1).IPAddress
+        $ip = (Get-NetIPConfiguration |
+            Where-Object { $_.IPv4DefaultGateway -ne $null -and $_.NetAdapter.Status -eq "Up" } |
+            Select-Object -First 1).IPv4Address.IPAddress
         Write-Host "Shared: \\$ip\$ShareName  (design A: -SharedIndexDir \\$ip\$ShareName\shared-index on every machine)" -ForegroundColor Green
         Write-Host "Check from another machine: Test-Path \\$ip\$ShareName\shared-index  (must print True)" -ForegroundColor Green
     } catch {
