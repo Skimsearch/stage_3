@@ -221,7 +221,6 @@ def convergence_for_version(
 
     return last_stale, converged
 
-
 def measure(candidates, published, requests):
     versions = sorted(
         set(candidates) | set(published)
@@ -229,48 +228,85 @@ def measure(candidates, published, requests):
 
     rows = []
 
+    # We cannot measure freshness for an event that happened
+    # before the request observation window started.
+    #
+    # Otherwise the delay between the event and the first request
+    # would incorrectly be counted as freshness.
+    observation_start_ms = (
+        requests[0]["ts_ms"]
+        if requests
+        else None
+    )
+
     for version in versions:
         candidate_ms = candidates.get(version)
         published_ms = published.get(version)
 
-        first_after_announced = (
-            first_visible_request(
+        candidate_observable = (
+            candidate_ms is not None
+            and observation_start_ms is not None
+            and candidate_ms >= observation_start_ms
+        )
+
+        published_observable = (
+            published_ms is not None
+            and observation_start_ms is not None
+            and published_ms >= observation_start_ms
+        )
+
+        first_after_announced = None
+
+        if candidate_observable:
+            first_after_announced = (
+                first_visible_request(
+                    version,
+                    candidate_ms,
+                    requests
+                )
+            )
+
+        first_after_published = None
+
+        if published_observable:
+            first_after_published = (
+                first_visible_request(
+                    version,
+                    published_ms,
+                    requests
+                )
+            )
+
+        last_stale_after_announced = None
+        converged_after_announced = None
+
+        if candidate_observable:
+            (
+                last_stale_after_announced,
+                converged_after_announced
+            ) = convergence_for_version(
                 version,
                 candidate_ms,
                 requests
             )
-        )
 
-        first_after_published = (
-            first_visible_request(
+        last_stale_after_published = None
+        converged_after_published = None
+
+        if published_observable:
+            (
+                last_stale_after_published,
+                converged_after_published
+            ) = convergence_for_version(
                 version,
                 published_ms,
                 requests
             )
-        )
-
-        (
-            last_stale_after_announced,
-            converged_after_announced
-        ) = convergence_for_version(
-            version,
-            candidate_ms,
-            requests
-        )
-
-        (
-            last_stale_after_published,
-            converged_after_published
-        ) = convergence_for_version(
-            version,
-            published_ms,
-            requests
-        )
 
         announced_to_visible = ""
 
         if (
-            candidate_ms is not None
+            candidate_observable
             and first_after_announced is not None
         ):
             announced_to_visible = (
@@ -281,7 +317,7 @@ def measure(candidates, published, requests):
         published_to_visible = ""
 
         if (
-            published_ms is not None
+            published_observable
             and first_after_published is not None
         ):
             published_to_visible = (
@@ -292,7 +328,7 @@ def measure(candidates, published, requests):
         announced_to_converged = ""
 
         if (
-            candidate_ms is not None
+            candidate_observable
             and converged_after_announced is not None
         ):
             announced_to_converged = (
@@ -303,7 +339,7 @@ def measure(candidates, published, requests):
         published_to_converged = ""
 
         if (
-            published_ms is not None
+            published_observable
             and converged_after_published is not None
         ):
             published_to_converged = (
@@ -343,6 +379,12 @@ def measure(candidates, published, requests):
                 published_ms
                 if published_ms is not None
                 else "",
+
+            "candidate_observable":
+                candidate_observable,
+
+            "published_observable":
+                published_observable,
 
             "first_visible_after_announced_ms":
                 first_after_announced["ts_ms"]
@@ -399,6 +441,8 @@ def write_csv(path, rows):
         "version",
         "candidate_announced_ms",
         "published_ms",
+        "candidate_observable",
+        "published_observable",
         "first_visible_after_announced_ms",
         "first_visible_after_published_ms",
         "last_stale_after_announced_ms",
