@@ -39,7 +39,8 @@ B-fault2-n4-r02
 Where:
 
 - DESIGN = A or B
-- SCENARIO = baseline, fault1, fault2 or fault3
+- SCENARIO = baseline, fault1, fault2, fault3 or freshness (the separate
+  freshness and indexing run, e.g. A-freshness-n2-r01)
 - N = number of active cluster nodes before the fault
 - RR = repetition number
 
