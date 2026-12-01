@@ -11,7 +11,7 @@
 #>
 param(
     [string[]]$Peers = @(),                       # IPs of the other lab machines
-    [int[]]$Ports = @(5701, 7003, 8500, 8080),    # Hazelcast, Search, Consul, gateway
+    [int[]]$Ports = @(5701, 5702, 7003, 8500, 8080),    # Hazelcast (5702: temporary seed worker), Search, Consul, gateway
     [string]$TimeRef = "",                         # IP of the indexer machine, for the clock offset
     [string]$OutDir = "results/lab-check"
 )
@@ -50,7 +50,8 @@ foreach ($t in $tools) {
     Say ("   ok       " + $t.Name + "  " + $out) "Green"
 }
 Say "   (python or py is enough; consul, consul-template and nginx only on the gateway machine," "Gray"
-Say "    mvn only if you build here)" "Gray"
+Say "    consul also on every worker machine; mvn only if you build here)" "Gray"
+
 Say "-- Built jars" "Cyan"
 foreach ($jar in @("worker/target/worker.jar", "index/target/index-1.0.0.jar", "search/target/search-1.0.0.jar")) {
     if (Test-Path $jar) { Say ("   ok       " + $jar) "Green" } else { Say ("   MISSING  " + $jar) "Yellow" }

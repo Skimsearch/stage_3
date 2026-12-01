@@ -51,6 +51,9 @@ if ($UsbPath -ne "") {
 if (-not $NoPush) {
     # every machine pushes to the same lab branch; files never collide because their names
     # carry the computer name, so a rebase is enough when another machine pushed first
+    if (-not (git config user.name) -or -not (git config user.email)) {
+        Write-Warning "git has no user.name/user.email on this machine: run lab-setup.ps1 first (or git config user.name/user.email)."
+    }
     git fetch origin
     $remote = git ls-remote --heads origin $Branch
     if ($remote) { git checkout -B $Branch "origin/$Branch" } else { git checkout -B $Branch }
