@@ -17,10 +17,12 @@ import java.util.regex.Pattern;
  */
 public final class MetadataExtractor {
 
-    private static final Pattern TITLE = Pattern.compile("^Title:\\s*(.+?)\\s*$", Pattern.MULTILINE);
-    private static final Pattern AUTHOR = Pattern.compile("^Author:\\s*(.+?)\\s*$", Pattern.MULTILINE);
-    private static final Pattern LANGUAGE = Pattern.compile("^Language:\\s*(.+?)\\s*$", Pattern.MULTILINE);
-    private static final Pattern RELEASE = Pattern.compile("^Release date:\\s*(.+?)\\s*$",
+    // [ \t]* and not \s*: \s* also matches line breaks, so an empty "Author:" would take the
+    // next line ("Language: English") as the author. A field stays on its own line or is null.
+    private static final Pattern TITLE = Pattern.compile("^Title:[ \\t]*(.*?)[ \\t]*$", Pattern.MULTILINE);
+    private static final Pattern AUTHOR = Pattern.compile("^Author:[ \\t]*(.*?)[ \\t]*$", Pattern.MULTILINE);
+    private static final Pattern LANGUAGE = Pattern.compile("^Language:[ \\t]*(.*?)[ \\t]*$", Pattern.MULTILINE);
+    private static final Pattern RELEASE = Pattern.compile("^Release date:[ \\t]*(.*?)[ \\t]*$",
             Pattern.MULTILINE | Pattern.CASE_INSENSITIVE);
     private static final Pattern YEAR = Pattern.compile("\\b(\\d{4})\\b");
 
@@ -52,9 +54,14 @@ public final class MetadataExtractor {
         );
     }
 
+    /** Value of the first line with that field, or null if there is none or it is empty. */
     private static String firstGroup(Pattern pattern, String text) {
         Matcher matcher = pattern.matcher(text);
-        return matcher.find() ? matcher.group(1) : null;
+        if (!matcher.find()) {
+            return null;
+        }
+        String value = matcher.group(1).strip();
+        return value.isEmpty() ? null : value;
     }
 
     private static String toLanguageCode(String language) {

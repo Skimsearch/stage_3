@@ -38,6 +38,39 @@ class MetadataExtractorTest {
     }
 
     @Test
+    void emptyFieldIsNullAndDoesNotTakeTheNextLine() {
+        String header = String.join("\r\n",
+                "Title: Some Book",
+                "Author:",
+                "Language: English",
+                "Release date:   ",
+                "");
+
+        BookMetadata metadata = MetadataExtractor.extract(10, header);
+
+        assertEquals("Some Book", metadata.title());
+        assertNull(metadata.author());
+        assertEquals("en", metadata.language());
+        assertNull(metadata.year());
+    }
+
+    @Test
+    void emptyFieldAtTheEndIsNull() {
+        BookMetadata metadata = MetadataExtractor.extract(11, "Title: Last\nAuthor: \t");
+
+        assertEquals("Last", metadata.title());
+        assertNull(metadata.author());
+    }
+
+    @Test
+    void valuesAreTrimmedOnTheirOwnLine() {
+        BookMetadata metadata = MetadataExtractor.extract(12, "Author:\t Jane Austen \t\nTitle:Emma");
+
+        assertEquals("Jane Austen", metadata.author());
+        assertEquals("Emma", metadata.title());
+    }
+
+    @Test
     void unknownLanguageKeepsLowercasedName() {
         BookMetadata metadata = MetadataExtractor.extract(7, "Language: Esperanto");
 
