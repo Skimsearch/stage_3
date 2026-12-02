@@ -75,16 +75,17 @@ if ($ShareFolder -ne "") {
         $everyone = (New-Object System.Security.Principal.SecurityIdentifier "S-1-1-0").Translate(
             [System.Security.Principal.NTAccount]).Value
         if (-not (Get-SmbShare -Name $ShareName -ErrorAction SilentlyContinue)) {
-            New-SmbShare -Name $ShareName -Path $ShareFolder -FullAccess $everyone | Out-Null
+            New-SmbShare -Name $ShareName -Path $ShareFolder -FullAccess $everyone -ErrorAction Stop | Out-Null
         }
         # the share permission is not enough: the folder itself must also let everyone write
         icacls $ShareFolder /grant "*S-1-1-0:(OI)(CI)F" /T | Out-Null
+        if (-not (Get-SmbShare -Name $ShareName -ErrorAction SilentlyContinue)) { throw "the share was not created" }
         $ip = (Get-NetIPConfiguration |
             Where-Object { $_.IPv4DefaultGateway -ne $null -and $_.NetAdapter.Status -eq "Up" } |
             Select-Object -First 1).IPv4Address.IPAddress
         Write-Host "Shared: \\$ip\$ShareName  (design A: -SharedIndexDir \\$ip\$ShareName\shared-index on every machine)" -ForegroundColor Green
         Write-Host "Check from another machine: Test-Path \\$ip\$ShareName\shared-index  (must print True)" -ForegroundColor Green
     } catch {
-        Write-Warning "Could not create the share ($($_.Exception.Message)). Needs an administrator console; without a share design A cannot run across machines."
+        Write-Warning "Could not create the share ($($_.Exception.Message)). Needs an administrator console. Without a share, design A uses scripts/lab/sync_index_http.py (lab-node.ps1 does it)."
     }
 }
