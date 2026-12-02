@@ -14,3 +14,5 @@ consul-data/
 results/dev/
 __pycache__/
 *.py[cod]
+# lab machine IPs, written at the start of each lab session
+scripts/lab/lab-ips.json
