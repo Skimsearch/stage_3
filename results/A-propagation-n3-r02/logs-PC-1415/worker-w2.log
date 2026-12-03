@@ -1,0 +1,31 @@
+ts=2026-12-03T14:39:34.008084300Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A-copy\A-propagation-n3-r02
+ts=2026-12-03T14:39:38.170130200Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=1
+ts=2026-12-03T14:39:38.623288Z event=role-started workerId=w2 role=search
+ts=2026-12-03T14:39:38.625289700Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T14:39:38.627292500Z event=worker-ready workerId=w2 members=1
+ts=2026-12-03T14:43:56.040071Z event=worker-stopping workerId=w2
+ts=2026-12-03T14:43:56.063070800Z event=hazelcast-shutdown workerId=w2
+ts=2026-12-03T14:44:30.189455900Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A-copy\A-propagation-n3-r02
+ts=2026-12-03T14:44:31.215211900Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T14:44:31.982369900Z event=role-started workerId=w2 role=search
+ts=2026-12-03T14:44:31.984879400Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T14:44:31.986886500Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T14:46:34.080270300Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A-copy\A-propagation-n3-r02
+ts=2026-12-03T14:46:35.121601600Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T14:46:35.935117800Z event=role-started workerId=w2 role=search
+ts=2026-12-03T14:46:35.937116200Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T14:46:35.939114300Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T14:59:57.892817100Z event=worker-stopping workerId=w2
+ts=2026-12-03T14:59:57.991043700Z event=hazelcast-shutdown workerId=w2
+ts=2026-12-03T15:00:24.905420600Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A-copy\A-propagation-n3-r02
+ts=2026-12-03T15:00:25.929014900Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T15:00:26.607595100Z event=role-started workerId=w2 role=search
+ts=2026-12-03T15:00:26.609596500Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T15:00:26.610599100Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T15:03:38.087109200Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A-copy\A-propagation-n3-r02
+ts=2026-12-03T15:03:39.160700Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T15:03:39.816215400Z event=role-started workerId=w2 role=search
+ts=2026-12-03T15:03:39.818213300Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T15:03:39.820213100Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T15:09:35.838436200Z event=worker-stopping workerId=w2
+ts=2026-12-03T15:09:35.936038Z event=hazelcast-shutdown workerId=w2

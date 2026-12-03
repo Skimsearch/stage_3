@@ -1,0 +1,5 @@
+ts=2026-12-03T13:50:44.787070700Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A-copy\A-fault1-n3-r01
+ts=2026-12-03T13:50:45.763080100Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=2
+ts=2026-12-03T13:50:46.358171800Z event=role-started workerId=w2 role=search
+ts=2026-12-03T13:50:46.359174300Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T13:50:46.361174100Z event=worker-ready workerId=w2 members=2
