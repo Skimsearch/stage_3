@@ -1,0 +1,89 @@
+dic 03, 2026 4:53:01 P. M. com.hazelcast.instance.impl.HazelcastInstanceFactory
+WARNING: Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+dic 03, 2026 4:53:01 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Interfaces is disabled, trying to pick one address from TCP-IP config addresses: [10.22.146.90, 10.22.146.88, 10.22.146.79]
+dic 03, 2026 4:53:01 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Using public address: [10.22.146.90]:5701
+dic 03, 2026 4:53:01 P. M. com.hazelcast.system.logo
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] 
+    o    o     o     o---o   o--o o      o---o     o     o----o o--o--o
+    |    |    / \       /         |     /         / \    |         |
+    o----o       o     o   o----o |    o             o   o----o    |
+    |    |  *     \   /           |     \       *     \       |    |
+    o    o *       o o---o   o--o o----o o---o *       o o----o    o
+
+dic 03, 2026 4:53:01 P. M. com.hazelcast.system
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Copyright (c) 2008-2024, Hazelcast, Inc. All Rights Reserved.
+dic 03, 2026 4:53:01 P. M. com.hazelcast.system
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Hazelcast Platform 5.5.0 (20240725) starting at [10.22.146.90]:5701
+dic 03, 2026 4:53:01 P. M. com.hazelcast.system
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Cluster name: skimsearch
+dic 03, 2026 4:53:01 P. M. com.hazelcast.system
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+dic 03, 2026 4:53:02 P. M. com.hazelcast.system
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.hazelcast.shaded.org.jctools.util.UnsafeAccess (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Please consider reporting this to the maintainers of class com.hazelcast.shaded.org.jctools.util.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+dic 03, 2026 4:53:02 P. M. com.hazelcast.system.security
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see security recommendations and the status of current config.
+dic 03, 2026 4:53:02 P. M. com.hazelcast.instance.impl.Node
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Using TCP/IP discovery
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.diagnostics.Diagnostics
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Diagnostics disabled. To enable add -Dhazelcast.diagnostics.enabled=true to the JVM arguments.
+dic 03, 2026 4:53:02 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] [10.22.146.90]:5701 is STARTING
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.90:5701 and /10.22.146.88:53381
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.90:62173 and /10.22.146.79:5701
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.90:62172 and /10.22.146.88:5701
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.90:5701 and /10.22.146.79:53533
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Connection[id=4, /10.22.146.90:5701->/10.22.146.79:53533, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=f6b95448-58c0-403b-880c-c3816bd8273a, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 4:53:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Connection[id=3, /10.22.146.90:62173->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=f6b95448-58c0-403b-880c-c3816bd8273a, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.90:62174 and /10.22.146.79:5701
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:5} [
+	Member [10.22.146.88]:5701 - af264f48-4e58-4549-94f6-15532abc59a6
+	Member [10.22.146.79]:5701 - f6b95448-58c0-403b-880c-c3816bd8273a
+	Member [10.22.146.90]:5701 - 9c477644-b3ca-430e-96df-72fbba32977d this
+]
+
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 4:53:03 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] [10.22.146.90]:5701 is STARTED
+dic 03, 2026 4:53:03 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The address ([10.22.146.88]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+dic 03, 2026 4:53:04 P. M. com.hazelcast.internal.diagnostics.HealthMonitor
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] The HealthMonitor has detected a high load on the system. For more detailed information,
+enable Diagnostics by adding the property -Dhazelcast.diagnostics.enabled=true
+dic 03, 2026 4:53:04 P. M. com.hazelcast.internal.diagnostics.HealthMonitor
+INFO: [10.22.146.90]:5701 [skimsearch] [5.5.0] processors=12, physical.memory.total=31,8G, physical.memory.free=22,4G, swap.space.total=0, swap.space.free=0, heap.memory.used=21,0M, heap.memory.free=68,6M, heap.memory.total=92,0M, heap.memory.max=8,0G, heap.memory.used/total=22,87%, heap.memory.used/max=0,26%, minor.gc.count=10, minor.gc.time=19ms, major.gc.count=0, major.gc.time=0ms, unknown.gc.count=4, unknown.gc.time=1ms, load.process=0,00%, load.system=100,00%, load.systemAverage=n/a thread.count=89, thread.peakCount=89, cluster.timeDiff=231, event.q.size=0, executor.q.async.size=0, executor.q.client.size=0, executor.q.client.query.size=0, executor.q.client.blocking.size=0, executor.q.query.size=0, executor.q.scheduled.size=0, executor.q.io.size=0, executor.q.system.size=0, executor.q.operations.size=0, executor.q.priorityOperation.size=0, operations.completed.count=917, executor.q.mapLoad.size=0, executor.q.mapLoadAllKeys.size=0, executor.q.cluster.size=0, executor.q.response.size=0, operations.running.count=4, operations.pending.invocations.percentage=0,00%, operations.pending.invocations.count=0, proxy.count=14, clientEndpoint.count=0, connection.active.count=0, client.connection.count=0, connection.count=0
