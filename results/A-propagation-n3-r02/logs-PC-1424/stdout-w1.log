@@ -1,0 +1,33 @@
+ts=2026-12-03T14:41:16.140786400Z event=worker-starting workerId=w1 roles=crawl,index cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-A\A-propagation-n3-r02
+ts=2026-12-03T14:41:17.103772800Z event=hazelcast-joined workerId=w1 cluster=skimsearch members=2
+ts=2026-12-03T14:41:17.131769600Z event=version-cleanup-started workerId=w1 intervalMs=30000 design=A
+ts=2026-12-03T14:41:17.133771900Z event=role-started workerId=w1 role=index design=A
+ts=2026-12-03T14:41:17.258767400Z event=role-started workerId=w1 role=crawl mode=gutenberg
+ts=2026-12-03T14:41:17.274766200Z event=task-enqueued workerId=w1 taskId=ingest-84 type=ingest books=1 maxAttempts=3
+ts=2026-12-03T14:41:17.277767500Z event=task-enqueued workerId=w1 taskId=ingest-98 type=ingest books=1 maxAttempts=3
+ts=2026-12-03T14:41:17.279769500Z event=task-enqueued workerId=w1 taskId=ingest-1342 type=ingest books=1 maxAttempts=3
+ts=2026-12-03T14:41:17.282769400Z event=task-enqueued workerId=w1 taskId=ingest-1661 type=ingest books=1 maxAttempts=3
+ts=2026-12-03T14:41:17.286768200Z event=task-enqueued workerId=w1 taskId=ingest-2701 type=ingest books=1 maxAttempts=3
+ts=2026-12-03T14:41:17.289770900Z event=worker-loop-started workerId=w1 leaseTtlMs=4000 leaseRenewMs=1500 reaperIntervalMs=500
+ts=2026-12-03T14:41:17.291770600Z event=worker-ready workerId=w1 members=2
+ts=2026-12-03T14:41:17.299775400Z event=task-claimed workerId=w1 taskId=ingest-84 type=ingest attempt=1 maxAttempts=3
+ts=2026-12-03T14:41:17.301769500Z event=crawl-completed workerId=w1 bookId=84 result=ALREADY_READY
+ts=2026-12-03T14:41:17.305768400Z event=task-completed workerId=w1 taskId=ingest-84 type=ingest durationMs=1
+ts=2026-12-03T14:41:17.309767Z event=task-claimed workerId=w1 taskId=ingest-98 type=ingest attempt=1 maxAttempts=3
+ts=2026-12-03T14:41:17.310769100Z event=crawl-completed workerId=w1 bookId=98 result=ALREADY_READY
+ts=2026-12-03T14:41:17.313769900Z event=task-completed workerId=w1 taskId=ingest-98 type=ingest durationMs=0
+ts=2026-12-03T14:41:17.317767900Z event=task-claimed workerId=w1 taskId=ingest-1342 type=ingest attempt=1 maxAttempts=3
+ts=2026-12-03T14:41:17.318768300Z event=crawl-completed workerId=w1 bookId=1342 result=ALREADY_READY
+ts=2026-12-03T14:41:17.321769900Z event=task-completed workerId=w1 taskId=ingest-1342 type=ingest durationMs=0
+ts=2026-12-03T14:41:17.326768Z event=task-claimed workerId=w1 taskId=ingest-1661 type=ingest attempt=1 maxAttempts=3
+ts=2026-12-03T14:41:17.327770500Z event=crawl-completed workerId=w1 bookId=1661 result=ALREADY_READY
+ts=2026-12-03T14:41:17.329768200Z event=task-completed workerId=w1 taskId=ingest-1661 type=ingest durationMs=0
+ts=2026-12-03T14:41:17.332768800Z event=task-claimed workerId=w1 taskId=ingest-2701 type=ingest attempt=1 maxAttempts=3
+ts=2026-12-03T14:41:17.333770900Z event=crawl-completed workerId=w1 bookId=2701 result=ALREADY_READY
+ts=2026-12-03T14:41:17.337768100Z event=task-enqueued workerId=w1 taskId=index-w1-1796308877333-1 type=index books=5 maxAttempts=3
+ts=2026-12-03T14:41:17.340769200Z event=task-completed workerId=w1 taskId=ingest-2701 type=ingest durationMs=4
+ts=2026-12-03T14:41:17.348771500Z event=task-claimed workerId=w1 taskId=index-w1-1796308877333-1 type=index attempt=1 maxAttempts=3
+ts=2026-12-03T14:41:18.125370900Z event=index-candidate-announced version=1
+ts=2026-12-03T14:41:18.126405Z event=index-build-finished version=1 requested=5 books=5 rebuild=false buildMs=765.4 lockWaitMs=4.2 booksPerSecond=6.53
+ts=2026-12-03T14:41:18.131371900Z event=task-completed workerId=w1 taskId=index-w1-1796308877333-1 type=index durationMs=779
+ts=2026-12-03T14:41:21.150559100Z event=index-version-published version=1

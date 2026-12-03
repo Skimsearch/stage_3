@@ -1,0 +1,248 @@
+dic 03, 2026 3:27:20 P. M. com.hazelcast.instance.impl.HazelcastInstanceFactory
+WARNING: Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+dic 03, 2026 3:27:20 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Interfaces is disabled, trying to pick one address from TCP-IP config addresses: [10.22.146.90, 10.22.146.88, 10.22.146.79]
+dic 03, 2026 3:27:20 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Using public address: [10.22.146.88]:5701
+dic 03, 2026 3:27:20 P. M. com.hazelcast.system.logo
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+    o    o     o     o---o   o--o o      o---o     o     o----o o--o--o
+    |    |    / \       /         |     /         / \    |         |
+    o----o       o     o   o----o |    o             o   o----o    |
+    |    |  *     \   /           |     \       *     \       |    |
+    o    o *       o o---o   o--o o----o o---o *       o o----o    o
+
+dic 03, 2026 3:27:20 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Copyright (c) 2008-2024, Hazelcast, Inc. All Rights Reserved.
+dic 03, 2026 3:27:20 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Hazelcast Platform 5.5.0 (20240725) starting at [10.22.146.88]:5701
+dic 03, 2026 3:27:20 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Cluster name: skimsearch
+dic 03, 2026 3:27:20 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+dic 03, 2026 3:27:20 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.hazelcast.shaded.org.jctools.util.UnsafeAccess (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Please consider reporting this to the maintainers of class com.hazelcast.shaded.org.jctools.util.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+dic 03, 2026 3:27:21 P. M. com.hazelcast.system.security
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see security recommendations and the status of current config.
+dic 03, 2026 3:27:21 P. M. com.hazelcast.instance.impl.Node
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Using TCP/IP discovery
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.diagnostics.Diagnostics
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Diagnostics disabled. To enable add -Dhazelcast.diagnostics.enabled=true to the JVM arguments.
+dic 03, 2026 3:27:21 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTING
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:61912
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:55556 and /10.22.146.79:5701
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:55557 and /10.22.146.90:5701
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:53353
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=1, /10.22.146.88:5701->/10.22.146.90:61912, qualifier=null, endpoint=[10.22.146.90]:5701, remoteUuid=35ff93a1-bf69-456d-9c8d-7b7636d1607c, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=2, /10.22.146.88:55557->/10.22.146.90:5701, qualifier=null, endpoint=[10.22.146.90]:5701, remoteUuid=35ff93a1-bf69-456d-9c8d-7b7636d1607c, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=3, /10.22.146.88:55556->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=e9ac6d7c-c31c-43be-be8c-9ee82098fa05, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=4, /10.22.146.88:5701->/10.22.146.79:53353, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=e9ac6d7c-c31c-43be-be8c-9ee82098fa05, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:53354
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:55558 and /10.22.146.90:5701
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:5} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.79]:5701 - e9ac6d7c-c31c-43be-be8c-9ee82098fa05
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+]
+
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The address ([10.22.146.90]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The address ([10.22.146.90]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The address ([10.22.146.90]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The address ([10.22.146.90]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 3:27:21 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTED
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.partition.InternalPartitionService
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Following unknown addresses are found in partition table sent from master[[10.22.146.90]:5701]. (Probably they have recently joined or left the cluster.) {
+	[10.22.146.88]:5701 - 958d16a0-ac7a-40cf-b7da-8724bd3094fa
+}
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.partition.InternalPartitionService
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Following unknown addresses are found in partition table sent from master[[10.22.146.90]:5701]. (Probably they have recently joined or left the cluster.) {
+	[10.22.146.88]:5701 - 958d16a0-ac7a-40cf-b7da-8724bd3094fa
+}
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.partition.InternalPartitionService
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Following unknown addresses are found in partition table sent from master[[10.22.146.90]:5701]. (Probably they have recently joined or left the cluster.) {
+	[10.22.146.88]:5701 - 958d16a0-ac7a-40cf-b7da-8724bd3094fa
+}
+dic 03, 2026 3:27:21 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The address ([10.22.146.90]:5701) will be added as a temporary member address to the TCP-IP joiner configuration.
+dic 03, 2026 3:32:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=5, /10.22.146.88:5701->/10.22.146.79:53354, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=e9ac6d7c-c31c-43be-be8c-9ee82098fa05, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:32:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:32:10 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:32:11 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:32:13 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:32:13 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:32:15 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:32:15 P. M. com.hazelcast.internal.server.tcp.TcpServerConnectionErrorHandler
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing connection to endpoint [10.22.146.79]:5701 Cause => java.io.IOException {Connection refused: getsockopt to address /10.22.146.79:5701}, Error-Count: 5
+dic 03, 2026 3:32:15 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Member [10.22.146.79]:5701 - e9ac6d7c-c31c-43be-be8c-9ee82098fa05 is suspected to be dead for reason: No connection
+dic 03, 2026 3:32:15 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:32:17 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:32:17 P. M. com.hazelcast.internal.server.tcp.TcpServerConnectionErrorHandler
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing connection to endpoint [10.22.146.79]:5701 Cause => java.io.IOException {Connection refused: getsockopt to address /10.22.146.79:5701}, Error-Count: 6
+dic 03, 2026 3:32:17 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:32:19 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:32:19 P. M. com.hazelcast.internal.server.tcp.TcpServerConnectionErrorHandler
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing connection to endpoint [10.22.146.79]:5701 Cause => java.io.IOException {Connection refused: getsockopt to address /10.22.146.79:5701}, Error-Count: 7
+dic 03, 2026 3:32:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:32:23 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID e9ac6d7c-c31c-43be-be8c-9ee82098fa05
+dic 03, 2026 3:32:23 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:6} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+]
+
+dic 03, 2026 3:32:23 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: e9ac6d7c-c31c-43be-be8c-9ee82098fa05
+dic 03, 2026 3:32:23 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:32:23 P. M. com.hazelcast.internal.server.tcp.TcpServerConnectionErrorHandler
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing connection to endpoint [10.22.146.79]:5701 Cause => java.io.IOException {Connection refused: getsockopt to address /10.22.146.79:5701}, Error-Count: 8
+dic 03, 2026 3:32:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:65500
+dic 03, 2026 3:32:59 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:7} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+	Member [10.22.146.79]:5701 - 78772cbf-366d-4e7e-85cb-46706602a0c9
+]
+
+dic 03, 2026 3:33:24 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=7, /10.22.146.88:5701->/10.22.146.79:65500, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=78772cbf-366d-4e7e-85cb-46706602a0c9, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:33:24 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:33:26 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:33:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:33:30 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:33:30 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: 78772cbf-366d-4e7e-85cb-46706602a0c9
+dic 03, 2026 3:33:30 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:8} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+]
+
+dic 03, 2026 3:33:52 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:65509
+dic 03, 2026 3:33:52 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:9} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+	Member [10.22.146.79]:5701 - 3db918fe-52f7-4209-8771-7d084b8e571d
+]
+
+dic 03, 2026 3:34:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=8, /10.22.146.88:5701->/10.22.146.79:65509, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=3db918fe-52f7-4209-8771-7d084b8e571d, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=8, /10.22.146.88:5701->/10.22.146.79:65509, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=3db918fe-52f7-4209-8771-7d084b8e571d, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-0
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 03, 2026 3:34:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:34:10 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:34:10 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:34:12 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:34:14 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID 3db918fe-52f7-4209-8771-7d084b8e571d
+dic 03, 2026 3:34:14 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: 3db918fe-52f7-4209-8771-7d084b8e571d
+dic 03, 2026 3:34:14 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:10} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+]
+
+dic 03, 2026 3:34:39 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:65526
+dic 03, 2026 3:34:39 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:11} [
+	Member [10.22.146.90]:5701 - 35ff93a1-bf69-456d-9c8d-7b7636d1607c
+	Member [10.22.146.88]:5701 - 816cf72c-f926-417a-bed9-8fa8f4ff2241 this
+	Member [10.22.146.79]:5701 - 82f63868-73e4-4ce6-b181-db93d0d5cbf1
+]
+
+dic 03, 2026 3:36:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=6, /10.22.146.88:55558->/10.22.146.90:5701, qualifier=null, endpoint=[10.22.146.90]:5701, remoteUuid=35ff93a1-bf69-456d-9c8d-7b7636d1607c, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=6, /10.22.146.88:55558->/10.22.146.90:5701, qualifier=null, endpoint=[10.22.146.90]:5701, remoteUuid=35ff93a1-bf69-456d-9c8d-7b7636d1607c, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-1
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 03, 2026 3:36:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.90:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:36:10 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.90:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.90:5701]
+dic 03, 2026 3:36:12 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.90:5701, timeout: 10000, bind-any: true

@@ -1,0 +1,15 @@
+ts=2026-12-03T16:48:53.154667900Z event=worker-starting workerId=w3 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-fault1-n3-r02
+ts=2026-12-03T16:48:54.062850800Z event=hazelcast-joined workerId=w3 cluster=skimsearch members=3
+ts=2026-12-03T16:48:54.463568100Z event=role-started workerId=w3 role=search
+ts=2026-12-03T16:48:54.465568Z event=worker-loop-idle workerId=w3 reason=no-queue-consumer-roles
+ts=2026-12-03T16:48:54.468569300Z event=worker-ready workerId=w3 members=3
+ts=2026-12-03T16:53:01.845739Z event=worker-starting workerId=w3 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-fault1-n3-r02
+ts=2026-12-03T16:53:03.711647100Z event=hazelcast-joined workerId=w3 cluster=skimsearch members=3
+ts=2026-12-03T16:53:04.113919Z event=role-started workerId=w3 role=search
+ts=2026-12-03T16:53:04.116918900Z event=worker-loop-idle workerId=w3 reason=no-queue-consumer-roles
+ts=2026-12-03T16:53:04.117920800Z event=worker-ready workerId=w3 members=3
+ts=2026-12-03T16:59:36.710239500Z event=worker-starting workerId=w3 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-fault1-n3-r02
+ts=2026-12-03T16:59:37.598432600Z event=hazelcast-joined workerId=w3 cluster=skimsearch members=3
+ts=2026-12-03T16:59:37.998014Z event=role-started workerId=w3 role=search
+ts=2026-12-03T16:59:38.000016300Z event=worker-loop-idle workerId=w3 reason=no-queue-consumer-roles
+ts=2026-12-03T16:59:38.002014700Z event=worker-ready workerId=w3 members=3

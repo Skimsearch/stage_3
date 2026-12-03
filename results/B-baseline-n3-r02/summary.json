@@ -1,0 +1,17 @@
+{
+  "run_id": "B-baseline-n3-r02",
+  "duration_s": 60,
+  "warmup_s": 10,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 25857,
+  "successes": 25857,
+  "correct": 25857,
+  "errors": 0,
+  "timeouts": 0,
+  "correct_queries_per_second": 430.95,
+  "requests_per_second": 430.95,
+  "mean_latency_ms": 23.144,
+  "p95_latency_ms": 41.871,
+  "max_latency_ms": 74.659
+}

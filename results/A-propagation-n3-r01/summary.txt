@@ -1,0 +1,15 @@
+run A-propagation-n3-r01 | rate 20/s | query 'love'
+times in seconds since the first request; all from this machine's clock
+
+requests 3742 | ok 0 | failed 3742 {http_404=3742}
+served by backend {}
+longest time without a successful response: 0.00 s
+
+timeline
+      3.57  mark   leave w2
+     25.25  mark   start w2
+     59.77  mark   kill w2
+    156.75  mark   start w2
+    187.09  mark   end
+
+propagation per health change

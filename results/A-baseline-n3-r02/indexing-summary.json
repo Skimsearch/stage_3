@@ -1,0 +1,21 @@
+{
+  "rebuild_builds": 0,
+  "indexing_books_per_second_excluding_rebuilds": 6.905,
+  "builds": 1,
+  "books_built": 5,
+  "total_build_ms": 724.1,
+  "total_lock_wait_ms": 4.1,
+  "indexing_books_per_second": 6.905,
+  "mean_build_books_per_second": 6.9,
+  "events": [
+    {
+      "version": 1,
+      "requested": 5,
+      "books": 5,
+      "rebuild": false,
+      "build_ms": 724.1,
+      "lock_wait_ms": 4.1,
+      "books_per_second": 6.9
+    }
+  ]
+}

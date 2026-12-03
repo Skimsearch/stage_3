@@ -1,0 +1,27 @@
+run B-propagation-n3-r01 | rate 20/s | query 'love'
+times in seconds since the first request; all from this machine's clock
+
+requests 2047 | ok 2047 | failed 0 
+served by backend {w2=411, w3=1636}
+longest time without a successful response: 0.07 s
+
+timeline
+     -0.00  consul w2 absent -> passing
+     -0.00  consul w3 absent -> passing
+     14.09  mark   leave w2
+     17.69  consul w2 passing -> absent
+     28.89  mark   start w2
+     46.51  consul w2 absent -> critical
+     46.92  consul w2 critical -> passing
+     57.85  mark   kill w2
+     64.01  consul w2 passing -> critical
+     76.48  mark   start w2
+     93.94  consul w2 critical -> passing
+    102.30  mark   end
+
+propagation per health change
+  w2 passing -> absent: Consul 3.60 s after mark 'leave w2'; last request served 0.09 s before Consul, 1 requests served while not passing
+  w2 absent -> critical: Consul 17.62 s after mark 'start w2'; last request served 28.81 s before Consul, 0 requests served while not passing
+  w2 critical -> passing: Consul 18.03 s after mark 'start w2'; first request served 0.08 s after Consul
+  w2 passing -> critical: Consul 6.16 s after mark 'kill w2'; last request served 2.11 s before Consul, 0 requests served while not passing
+  w2 critical -> passing: Consul 17.46 s after mark 'start w2'; first request served 0.11 s after Consul

@@ -1,0 +1,10 @@
+ts_ms,service_id,worker,from,to
+1796309978281,search-w2,w2,absent,passing
+1796309978281,search-w3,w3,absent,passing
+1796309997989,search-w2,w2,passing,absent
+1796310026650,search-w2,w2,absent,critical
+1796310027668,search-w2,w2,critical,passing
+1796310081320,search-w2,w2,passing,critical
+1796310156670,search-w2,w2,critical,absent
+1796310219826,search-w2,w2,absent,critical
+1796310220029,search-w2,w2,critical,passing

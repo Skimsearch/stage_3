@@ -1,0 +1,17 @@
+﻿== PC-1415  2026-12-03T12:55:07.1678278Z
+-- IPv4 addresses
+   10.22.146.79  (Ethernet 8)  <- use this one for -HzPublicAddress and -SearchAdvertiseHost
+   192.168.56.1  (Ethernet 2)  (no default gateway: not the lab network)
+-- Tools
+   ok       java  java version "26" 2026-03-17
+   ok       mvn  WARNING: A restricted method in java.lang.System has been called
+   ok       python  Python 3.14.3
+   ok       py  Python 3.14.3
+   ok       git  git version 2.53.0.windows.2
+   MISSING  consul
+   MISSING  consul-template
+   MISSING  nginx
+   (python or py is enough; consul, consul-template and nginx only on the gateway machine;
+    mvn only if you build here)
+-- Built jars
+   MISSING  worker/target/worker.jar

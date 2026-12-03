@@ -1,0 +1,7 @@
+ts=2026-12-03T15:27:20.454817300Z event=worker-starting workerId=w1 roles=crawl,index cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-propagation-n3-r01
+ts=2026-12-03T15:27:21.430848200Z event=hazelcast-joined workerId=w1 cluster=skimsearch members=3
+ts=2026-12-03T15:27:21.456849600Z event=version-cleanup-started workerId=w1 intervalMs=30000 design=B
+ts=2026-12-03T15:27:21.459849500Z event=role-started workerId=w1 role=index design=B
+ts=2026-12-03T15:27:21.606848400Z event=role-started workerId=w1 role=crawl mode=gutenberg
+ts=2026-12-03T15:27:21.633850200Z event=worker-loop-started workerId=w1 leaseTtlMs=4000 leaseRenewMs=1500 reaperIntervalMs=500
+ts=2026-12-03T15:27:21.636850Z event=worker-ready workerId=w1 members=3
