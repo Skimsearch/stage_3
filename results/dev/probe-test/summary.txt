@@ -1,0 +1,13 @@
+run probe-test | rate 20/s | query 'love'
+times in seconds since the first request; all from this machine's clock
+
+requests 506 | ok 506 | failed 0 
+served by backend {w2=253, w3=253}
+longest time without a successful response: 0.05 s
+
+timeline
+     -0.00  consul w2 absent -> passing
+     -0.00  consul w3 absent -> passing
+     25.25  mark   end
+
+propagation per health change
