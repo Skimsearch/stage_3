@@ -1,0 +1,30 @@
+{
+  "rebuild_builds": 0,
+  "indexing_books_per_second_excluding_rebuilds": 4.185,
+  "builds": 2,
+  "books_built": 6,
+  "total_build_ms": 1433.6,
+  "total_lock_wait_ms": 3.9,
+  "indexing_books_per_second": 4.185,
+  "mean_build_books_per_second": 4.075,
+  "events": [
+    {
+      "version": 1,
+      "requested": 5,
+      "books": 5,
+      "rebuild": false,
+      "build_ms": 745.9,
+      "lock_wait_ms": 3.3,
+      "books_per_second": 6.7
+    },
+    {
+      "version": 2,
+      "requested": 1,
+      "books": 1,
+      "rebuild": false,
+      "build_ms": 687.7,
+      "lock_wait_ms": 0.6,
+      "books_per_second": 1.45
+    }
+  ]
+}

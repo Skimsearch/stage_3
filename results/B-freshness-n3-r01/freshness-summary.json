@@ -1,0 +1,17 @@
+{
+  "versions_seen": 2,
+  "versions_observed": 1,
+  "clock_offset_ms": 0,
+  "mean_announced_to_visible_ms": 2020.0,
+  "min_announced_to_visible_ms": 2020,
+  "max_announced_to_visible_ms": 2020,
+  "mean_published_to_visible_ms": 0.0,
+  "min_published_to_visible_ms": 0,
+  "max_published_to_visible_ms": 0,
+  "mean_announced_to_converged_ms": 2033.0,
+  "min_announced_to_converged_ms": 2033,
+  "max_announced_to_converged_ms": 2033,
+  "mean_published_to_converged_ms": 0.0,
+  "min_published_to_converged_ms": 0,
+  "max_published_to_converged_ms": 0
+}
