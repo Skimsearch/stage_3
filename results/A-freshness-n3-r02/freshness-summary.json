@@ -1,0 +1,17 @@
+{
+  "versions_seen": 2,
+  "versions_observed": 1,
+  "clock_offset_ms": 0,
+  "mean_announced_to_visible_ms": 1915.0,
+  "min_announced_to_visible_ms": 1915,
+  "max_announced_to_visible_ms": 1915,
+  "mean_published_to_visible_ms": 2.0,
+  "min_published_to_visible_ms": 2,
+  "max_published_to_visible_ms": 2,
+  "mean_announced_to_converged_ms": 1931.0,
+  "min_announced_to_converged_ms": 1931,
+  "max_announced_to_converged_ms": 1931,
+  "mean_published_to_converged_ms": 2.0,
+  "min_published_to_converged_ms": 2,
+  "max_published_to_converged_ms": 2
+}
