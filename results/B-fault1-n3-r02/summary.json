@@ -1,0 +1,17 @@
+{
+  "run_id": "B-fault1-n3-r02",
+  "duration_s": 90,
+  "warmup_s": 10,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 33188,
+  "successes": 24056,
+  "correct": 24056,
+  "errors": 9132,
+  "timeouts": 50,
+  "correct_queries_per_second": 267.289,
+  "requests_per_second": 368.756,
+  "mean_latency_ms": 32.047,
+  "p95_latency_ms": 50.431,
+  "max_latency_ms": 88.323
+}
