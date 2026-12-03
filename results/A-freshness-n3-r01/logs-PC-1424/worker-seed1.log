@@ -1,0 +1,10 @@
+ts=2026-12-03T15:41:13.220224400Z event=worker-starting workerId=seed1 roles=crawl cluster=skimsearch hzPort=5702 datalakeDir=data\datalake sharedIndexDir=data\shared-A\A-freshness-n3-r01
+ts=2026-12-03T15:41:14.303753100Z event=hazelcast-joined workerId=seed1 cluster=skimsearch members=3
+ts=2026-12-03T15:41:14.447756700Z event=role-started workerId=seed1 role=crawl mode=gutenberg
+ts=2026-12-03T15:41:14.473754200Z event=task-enqueued workerId=seed1 taskId=ingest-11 type=ingest books=1 maxAttempts=3
+ts=2026-12-03T15:41:14.480754500Z event=worker-loop-started workerId=seed1 leaseTtlMs=4000 leaseRenewMs=1500 reaperIntervalMs=500
+ts=2026-12-03T15:41:14.483754900Z event=worker-ready workerId=seed1 members=3
+ts=2026-12-03T15:41:14.487755100Z event=task-claimed workerId=seed1 taskId=ingest-11 type=ingest attempt=1 maxAttempts=3
+ts=2026-12-03T15:41:14.489755200Z event=crawl-completed workerId=seed1 bookId=11 result=ALREADY_READY
+ts=2026-12-03T15:41:14.496753400Z event=task-completed workerId=seed1 taskId=ingest-11 type=ingest durationMs=1
+ts=2026-12-03T15:41:17.331132600Z event=task-enqueued workerId=seed1 taskId=index-seed1-1796312477328-1 type=index books=1 maxAttempts=3

@@ -1,0 +1,471 @@
+dic 03, 2026 3:40:49 P. M. com.hazelcast.instance.impl.HazelcastInstanceFactory
+WARNING: Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+dic 03, 2026 3:40:49 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Interfaces is disabled, trying to pick one address from TCP-IP config addresses: [10.22.146.90, 10.22.146.88, 10.22.146.79]
+dic 03, 2026 3:40:49 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Using public address: [10.22.146.88]:5701
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system.logo
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+    o    o     o     o---o   o--o o      o---o     o     o----o o--o--o
+    |    |    / \       /         |     /         / \    |         |
+    o----o       o     o   o----o |    o             o   o----o    |
+    |    |  *     \   /           |     \       *     \       |    |
+    o    o *       o o---o   o--o o----o o---o *       o o----o    o
+
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Copyright (c) 2008-2024, Hazelcast, Inc. All Rights Reserved.
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Hazelcast Platform 5.5.0 (20240725) starting at [10.22.146.88]:5701
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Cluster name: skimsearch
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.hazelcast.shaded.org.jctools.util.UnsafeAccess (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Please consider reporting this to the maintainers of class com.hazelcast.shaded.org.jctools.util.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+dic 03, 2026 3:40:49 P. M. com.hazelcast.system.security
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see security recommendations and the status of current config.
+dic 03, 2026 3:40:49 P. M. com.hazelcast.instance.impl.Node
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Using TCP/IP discovery
+dic 03, 2026 3:40:49 P. M. com.hazelcast.internal.diagnostics.Diagnostics
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Diagnostics disabled. To enable add -Dhazelcast.diagnostics.enabled=true to the JVM arguments.
+dic 03, 2026 3:40:49 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTING
+dic 03, 2026 3:40:49 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:59440 and /10.22.146.90:5701
+dic 03, 2026 3:40:51 P. M. com.hazelcast.internal.cluster.impl.TcpIpJoiner
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.79]:5701 is added to the blacklist.
+dic 03, 2026 3:40:58 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=1, /10.22.146.88:59440->/10.22.146.90:5701, qualifier=null, endpoint=[10.22.146.88]:5701, remoteUuid=455f98e1-1f6c-48b6-9dec-373725365a5a, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=1, /10.22.146.88:59440->/10.22.146.90:5701, qualifier=null, endpoint=[10.22.146.88]:5701, remoteUuid=455f98e1-1f6c-48b6-9dec-373725365a5a, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-0
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+Exception in thread "hz.worker-w1.cached.thread-2" java.lang.RuntimeException: Connecting to self! [10.22.146.88]:5701
+	at com.hazelcast.internal.server.tcp.TcpServerContext.shouldConnectTo(TcpServerContext.java:224)
+	at com.hazelcast.internal.server.tcp.TcpServerConnector.asyncConnect(TcpServerConnector.java:77)
+	at com.hazelcast.internal.server.tcp.TcpServerConnectionManager.lambda$getOrConnect$1(TcpServerConnectionManager.java:160)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.hazelcast.internal.server.tcp.TcpServerConnectionManagerBase$Plane.addConnectionInProgressIfAbsent(TcpServerConnectionManagerBase.java:206)
+	at com.hazelcast.internal.server.tcp.TcpServerConnectionManager.getOrConnect(TcpServerConnectionManager.java:158)
+	at com.hazelcast.internal.server.ServerConnectionManager.getOrConnect(ServerConnectionManager.java:165)
+	at com.hazelcast.internal.server.tcp.TcpServerContext$ReconnectionTask.run(TcpServerContext.java:335)
+	at com.hazelcast.internal.util.executor.CachedExecutorServiceDelegate$Worker.run(CachedExecutorServiceDelegate.java:220)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.executeRun(HazelcastManagedThread.java:76)
+	at com.hazelcast.internal.util.executor.PoolExecutorThreadFactory$ManagedThread.executeRun(PoolExecutorThreadFactory.java:74)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+dic 03, 2026 3:41:06 P. M. com.hazelcast.internal.cluster.impl.TcpIpJoiner
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.90]:5701 is added to the blacklist.
+dic 03, 2026 3:41:07 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:1, ver:1} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+]
+
+dic 03, 2026 3:41:07 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTED
+dic 03, 2026 3:41:08 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initializing cluster partition table arrangement...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+dic 03, 2026 3:41:09 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:50911
+dic 03, 2026 3:41:10 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:2} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.79]:5701 - b9834517-f94f-4e64-b468-97f7da085569
+]
+
+dic 03, 2026 3:41:10 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:41:10 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:41:10 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=271)
+dic 03, 2026 3:41:14 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.88:59451
+dic 03, 2026 3:41:14 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:3} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.79]:5701 - b9834517-f94f-4e64-b468-97f7da085569
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:41:14 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:41:14 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:41:14 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=542)
+dic 03, 2026 3:41:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:51340
+dic 03, 2026 3:41:21 P. M. com.hazelcast.internal.server.tcp.LocalAddressRegistry
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Address: [10.22.146.79]:5701 is previously registered with the member uuid: b9834517-f94f-4e64-b468-97f7da085569 to our addressToMemberUuid map, now registered with/overridden by a new member uuid: 7e912f37-f8b8-4745-8860-c5818267dda0. In the case, the overridden member uuid belongs to an old member that is recently restarted, this override is expected and it does not create any harm as it will delete the entry of old stale connections. But, if you use the intersecting set of addresses in the two different members in your cluster topology, please use the different set of addresses in the connected members. Tip: We can encounter members using these same addresses in WAN setups including clusters that belong to two private networks. If you want only the WAN addresses of the target cluster to be registered, use advanced networking in the both clusters, configure your wan server sockets and your wan publishers with some wan endpoint config.
+dic 03, 2026 3:41:21 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] New join request has been received from an existing endpoint Member [10.22.146.79]:5701 - b9834517-f94f-4e64-b468-97f7da085569. Removing old member and processing join request with UUID 7e912f37-f8b8-4745-8860-c5818267dda0
+dic 03, 2026 3:41:21 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing Member [10.22.146.79]:5701 - b9834517-f94f-4e64-b468-97f7da085569
+dic 03, 2026 3:41:21 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID b9834517-f94f-4e64-b468-97f7da085569
+dic 03, 2026 3:41:21 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:4} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:41:21 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: b9834517-f94f-4e64-b468-97f7da085569
+dic 03, 2026 3:41:22 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 180
+dic 03, 2026 3:41:22 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:41:22 WET 2026, plannedMigrations=180, completedMigrations=180, remainingMigrations=0, totalCompletedMigrations=722)
+dic 03, 2026 3:41:22 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:5} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.79]:5701 - 7e912f37-f8b8-4745-8860-c5818267dda0
+]
+
+dic 03, 2026 3:41:23 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:41:23 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:41:23 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=993)
+dic 03, 2026 3:41:43 P. M. com.hazelcast.spi.impl.operationservice.impl.InvocationMonitor
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Invocations:3 timeouts:0 backup-timeouts:1 member-left: 0
+dic 03, 2026 3:41:49 P. M. com.hazelcast.spi.impl.operationservice.impl.InvocationMonitor
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Invocations:3 timeouts:0 backup-timeouts:1 member-left: 0
+dic 03, 2026 3:42:24 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=2, /10.22.146.88:5701->/10.22.146.90:50911, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=b9834517-f94f-4e64-b468-97f7da085569, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:42:25 P. M. com.hazelcast.spi.impl.operationservice.impl.InvocationMonitor
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Invocations:3 timeouts:0 backup-timeouts:1 member-left: 0
+dic 03, 2026 3:42:31 P. M. com.hazelcast.spi.impl.operationservice.impl.InvocationMonitor
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Invocations:3 timeouts:0 backup-timeouts:1 member-left: 0
+dic 03, 2026 3:42:55 P. M. com.hazelcast.spi.impl.operationservice.impl.InvocationMonitor
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Invocations:5 timeouts:1 backup-timeouts:0 member-left: 0
+dic 03, 2026 3:43:07 P. M. com.hazelcast.spi.impl.operationservice.impl.InvocationMonitor
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Invocations:6 timeouts:0 backup-timeouts:1 member-left: 0
+dic 03, 2026 3:43:12 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=4, /10.22.146.88:5701->/10.22.146.79:51340, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=7e912f37-f8b8-4745-8860-c5818267dda0, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=4, /10.22.146.88:5701->/10.22.146.79:51340, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=7e912f37-f8b8-4745-8860-c5818267dda0, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-1
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 03, 2026 3:43:12 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:43:14 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.79:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.79:5701]
+dic 03, 2026 3:43:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:43:23 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:57380
+dic 03, 2026 3:43:23 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:53673 and /10.22.146.79:5701
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] New join request has been received from an existing endpoint Member [10.22.146.79]:5701 - 7e912f37-f8b8-4745-8860-c5818267dda0. Removing old member and processing join request with UUID bb62b026-df7a-416f-97cc-f205a6c539da
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing Member [10.22.146.79]:5701 - 7e912f37-f8b8-4745-8860-c5818267dda0
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID 7e912f37-f8b8-4745-8860-c5818267dda0
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:6} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:43:24 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: 7e912f37-f8b8-4745-8860-c5818267dda0
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 180
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:43:24 WET 2026, plannedMigrations=180, completedMigrations=180, remainingMigrations=0, totalCompletedMigrations=1173)
+dic 03, 2026 3:43:24 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:7} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.79]:5701 - bb62b026-df7a-416f-97cc-f205a6c539da
+]
+
+dic 03, 2026 3:43:25 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:53443
+dic 03, 2026 3:43:25 P. M. com.hazelcast.internal.server.tcp.LocalAddressRegistry
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Address: [10.22.146.79]:5701 is previously registered with the member uuid: bb62b026-df7a-416f-97cc-f205a6c539da to our addressToMemberUuid map, now registered with/overridden by a new member uuid: c03595b6-2a38-4647-a198-86ec27ffdfe2. In the case, the overridden member uuid belongs to an old member that is recently restarted, this override is expected and it does not create any harm as it will delete the entry of old stale connections. But, if you use the intersecting set of addresses in the two different members in your cluster topology, please use the different set of addresses in the connected members. Tip: We can encounter members using these same addresses in WAN setups including clusters that belong to two private networks. If you want only the WAN addresses of the target cluster to be registered, use advanced networking in the both clusters, configure your wan server sockets and your wan publishers with some wan endpoint config.
+dic 03, 2026 3:43:25 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] New join request has been received from an existing endpoint Member [10.22.146.79]:5701 - bb62b026-df7a-416f-97cc-f205a6c539da. Removing old member and processing join request with UUID c03595b6-2a38-4647-a198-86ec27ffdfe2
+dic 03, 2026 3:43:25 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing Member [10.22.146.79]:5701 - bb62b026-df7a-416f-97cc-f205a6c539da
+dic 03, 2026 3:43:25 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:8} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:43:25 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: bb62b026-df7a-416f-97cc-f205a6c539da
+dic 03, 2026 3:43:25 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Partition balance is ok, no need to repartition.
+dic 03, 2026 3:43:26 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:9} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.79]:5701 - c03595b6-2a38-4647-a198-86ec27ffdfe2
+]
+
+dic 03, 2026 3:43:26 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:43:26 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:43:26 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=1444)
+dic 03, 2026 3:44:26 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=7, /10.22.146.88:5701->/10.22.146.90:53443, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=c03595b6-2a38-4647-a198-86ec27ffdfe2, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=7, /10.22.146.88:5701->/10.22.146.90:53443, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=c03595b6-2a38-4647-a198-86ec27ffdfe2, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-2
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 03, 2026 3:44:26 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:44:26 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:53679 and /10.22.146.79:5701
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=5, /10.22.146.88:53673->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=8, /10.22.146.88:53679->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=6, /10.22.146.88:5701->/10.22.146.79:57380, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:53680 and /10.22.146.79:5701
+dic 03, 2026 3:44:28 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:53681 and /10.22.146.79:5701
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.cluster.impl.operations.ExplicitSuspicionOp
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Received suspicion request from: [10.22.146.79]:5701
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=9, /10.22.146.88:53680->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: explicit suspicion
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=10, /10.22.146.88:53681->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: explicit suspicion
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing Member [10.22.146.79]:5701 - c03595b6-2a38-4647-a198-86ec27ffdfe2
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID c03595b6-2a38-4647-a198-86ec27ffdfe2
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:10} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:44:29 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: c03595b6-2a38-4647-a198-86ec27ffdfe2
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 180
+dic 03, 2026 3:44:29 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:44:29 WET 2026, plannedMigrations=180, completedMigrations=180, remainingMigrations=0, totalCompletedMigrations=1624)
+dic 03, 2026 3:44:37 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:53597
+dic 03, 2026 3:44:37 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:11} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.90]:5701 - 1b0998d6-c556-4b3c-a870-10f651027d55
+]
+
+dic 03, 2026 3:44:37 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:44:37 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:44:37 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=1895)
+dic 03, 2026 3:44:55 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=11, /10.22.146.88:5701->/10.22.146.90:53597, qualifier=null, endpoint=[10.22.146.90]:5701, remoteUuid=1b0998d6-c556-4b3c-a870-10f651027d55, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=11, /10.22.146.88:5701->/10.22.146.90:53597, qualifier=null, endpoint=[10.22.146.90]:5701, remoteUuid=1b0998d6-c556-4b3c-a870-10f651027d55, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-0
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 03, 2026 3:44:55 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.90:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:44:57 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.90:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.90:5701]
+dic 03, 2026 3:44:57 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.90:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:44:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.90:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.90:5701]
+dic 03, 2026 3:44:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.90:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.90:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.90:5701]
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.server.tcp.TcpServerConnectionErrorHandler
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing connection to endpoint [10.22.146.90]:5701 Cause => java.io.IOException {Connection refused: getsockopt to address /10.22.146.90:5701}, Error-Count: 5
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing Member [10.22.146.90]:5701 - 1b0998d6-c556-4b3c-a870-10f651027d55
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID 1b0998d6-c556-4b3c-a870-10f651027d55
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:12} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:45:01 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.90]:5701, UUID: 1b0998d6-c556-4b3c-a870-10f651027d55
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 180
+dic 03, 2026 3:45:01 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:45:01 WET 2026, plannedMigrations=180, completedMigrations=180, remainingMigrations=0, totalCompletedMigrations=2075)
+dic 03, 2026 3:45:06 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:53662
+dic 03, 2026 3:45:06 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:13} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.79]:5701 - 3acc5667-2a26-46f6-a9ec-f0053c51aa12
+]
+
+dic 03, 2026 3:45:06 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:45:06 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:45:06 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=2346)
+dic 03, 2026 3:45:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=12, /10.22.146.88:5701->/10.22.146.90:53662, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=3acc5667-2a26-46f6-a9ec-f0053c51aa12, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=12, /10.22.146.88:5701->/10.22.146.90:53662, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=3acc5667-2a26-46f6-a9ec-f0053c51aa12, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-2
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 03, 2026 3:45:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.79:5701, timeout: 10000, bind-any: true
+dic 03, 2026 3:45:21 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:53695 and /10.22.146.79:5701
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.cluster.impl.operations.ExplicitSuspicionOp
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Received suspicion request from: [10.22.146.79]:5701
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=13, /10.22.146.88:53695->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: explicit suspicion
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.cluster.impl.MembershipManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing Member [10.22.146.79]:5701 - 3acc5667-2a26-46f6-a9ec-f0053c51aa12
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID 3acc5667-2a26-46f6-a9ec-f0053c51aa12
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:14} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+]
+
+dic 03, 2026 3:45:24 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.79]:5701, UUID: 3acc5667-2a26-46f6-a9ec-f0053c51aa12
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 180
+dic 03, 2026 3:45:24 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:45:24 WET 2026, plannedMigrations=180, completedMigrations=180, remainingMigrations=0, totalCompletedMigrations=2526)
+dic 03, 2026 3:45:32 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:59726
+dic 03, 2026 3:45:32 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:15} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.90]:5701 - c1f849a0-dee5-4766-8652-6a0454d9e85e
+]
+
+dic 03, 2026 3:45:32 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:45:33 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:45:32 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=2797)
+dic 03, 2026 3:45:49 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:57324 and /10.22.146.79:5701
+dic 03, 2026 3:45:49 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.79]:5701 should merge to us because our data member count is bigger than theirs [3 > 1]
+dic 03, 2026 3:47:49 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.79]:5701 should merge to us because our data member count is bigger than theirs [3 > 1]
+dic 03, 2026 3:48:23 P. M. com.hazelcast.internal.cluster.impl.ClusterJoinManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.79]:5701 should merge to us because our data member count is bigger than theirs [3 > 1]
+dic 03, 2026 3:48:23 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=15, /10.22.146.88:57324->/10.22.146.79:5701, qualifier=null, endpoint=[10.22.146.79]:5701, remoteUuid=bb62b026-df7a-416f-97cc-f205a6c539da, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Connection closed by the other side
+dic 03, 2026 3:48:23 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:60456
+dic 03, 2026 3:48:23 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:4, ver:16} [
+	Member [10.22.146.88]:5701 - 09a425b3-e00b-467e-8274-bbd4cb49ce9a this
+	Member [10.22.146.88]:5702 - 3c239e87-41ac-40b0-aa33-96d3f56ca5e6
+	Member [10.22.146.90]:5701 - c1f849a0-dee5-4766-8652-6a0454d9e85e
+	Member [10.22.146.79]:5701 - 966d7574-7468-4600-babe-7ecf3ecf30e7
+]
+
+dic 03, 2026 3:48:24 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 03, 2026 3:48:24 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Thu Dec 03 15:48:24 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=3068)
