@@ -1,0 +1,17 @@
+{
+  "run_id": "A-freshness-n3-r01",
+  "duration_s": 90,
+  "warmup_s": 5,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 30454,
+  "successes": 30454,
+  "correct": 30454,
+  "errors": 0,
+  "timeouts": 0,
+  "correct_queries_per_second": 338.378,
+  "requests_per_second": 338.378,
+  "mean_latency_ms": 29.5,
+  "p95_latency_ms": 51.867,
+  "max_latency_ms": 111.608
+}
