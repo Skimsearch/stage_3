@@ -1,0 +1,27 @@
+ts=2026-12-03T15:19:40.454230Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-propagation-n3-r01
+ts=2026-12-03T15:19:41.466540300Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T15:19:41.986064800Z event=role-started workerId=w2 role=search
+ts=2026-12-03T15:19:41.988068100Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T15:19:41.990068400Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T15:32:08.888455300Z event=worker-stopping workerId=w2
+ts=2026-12-03T15:32:08.900469600Z event=hazelcast-shutdown workerId=w2
+ts=2026-12-03T15:32:58.564870500Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-propagation-n3-r01
+ts=2026-12-03T15:32:59.588037500Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T15:33:00.224575Z event=role-started workerId=w2 role=search
+ts=2026-12-03T15:33:00.226579400Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T15:33:00.229581200Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T15:33:23.991833200Z event=worker-stopping workerId=w2
+ts=2026-12-03T15:33:24.123455Z event=hazelcast-shutdown workerId=w2
+ts=2026-12-03T15:33:51.258121600Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-propagation-n3-r01
+ts=2026-12-03T15:33:52.281056900Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T15:33:52.883660500Z event=role-started workerId=w2 role=search
+ts=2026-12-03T15:33:52.887665700Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T15:33:52.889659900Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T15:34:38.521600200Z event=worker-starting workerId=w2 roles=search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-propagation-n3-r01
+ts=2026-12-03T15:34:39.562796400Z event=hazelcast-joined workerId=w2 cluster=skimsearch members=3
+ts=2026-12-03T15:34:40.318494200Z event=role-started workerId=w2 role=search
+ts=2026-12-03T15:34:40.321507100Z event=worker-loop-idle workerId=w2 reason=no-queue-consumer-roles
+ts=2026-12-03T15:34:40.324502500Z event=worker-ready workerId=w2 members=3
+ts=2026-12-03T15:36:19.912592900Z event=worker-stopping workerId=w2
+ts=2026-12-03T15:36:19.924592400Z event=reaper-error workerId=w2 error=Hazelcast instance is not active!
+ts=2026-12-03T15:36:19.933591800Z event=hazelcast-shutdown workerId=w2

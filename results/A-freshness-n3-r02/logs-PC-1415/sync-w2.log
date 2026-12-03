@@ -1,0 +1,3 @@
+syncing http://10.22.146.88:8000/A-freshness-n3-r02 -> C:\Users\Entrar\Desktop\stage3\stage_3\data\shared-A-copy\A-freshness-n3-r02 every 0.5s (Ctrl+C to stop)
+ts_ms=1796313387857 event=version-synced version=2 bytes=1724416 ms=54
+ts_ms=1796313504755 event=version-synced version=3 bytes=1785856 ms=69
