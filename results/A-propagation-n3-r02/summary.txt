@@ -1,7 +1,6 @@
 run A-propagation-n3-r02 | rate 20/s | query 'love'
 times in seconds since the first request; all from this machine's clock
 
-<<<<<<< HEAD
 requests 5104 | ok 5104 | failed 0 
 served by backend {w2=849, w3=4255}
 longest time without a successful response: 0.06 s
@@ -30,13 +29,3 @@ propagation per health change
   w2 critical -> absent: Consul 106.23 s after mark 'kill w2'; last request served 77.24 s before Consul, 0 requests served while not passing
   w2 absent -> critical: Consul 21.59 s after mark 'start w2'; last request served 140.39 s before Consul, 0 requests served while not passing
   w2 critical -> passing: Consul 21.79 s after mark 'start w2'; first request served 0.06 s after Consul
-=======
-requests 977 | ok 0 | failed 977 {http_404=977}
-served by backend {}
-longest time without a successful response: 0.00 s
-
-timeline
-     48.83  mark   end
-
-propagation per health change
->>>>>>> 852b3ca (results: A-propagation-n3-r02 from PC-1415)
