@@ -1,0 +1,93 @@
+{
+  "rebuild_builds": 0,
+  "indexing_books_per_second_excluding_rebuilds": 7.037,
+  "builds": 9,
+  "books_built": 25,
+  "total_build_ms": 3552.7,
+  "total_lock_wait_ms": 12.5,
+  "indexing_books_per_second": 7.037,
+  "mean_build_books_per_second": 6.7,
+  "events": [
+    {
+      "version": 1,
+      "requested": 1,
+      "books": 1,
+      "rebuild": false,
+      "build_ms": 378.6,
+      "lock_wait_ms": 8.4,
+      "books_per_second": 2.64
+    },
+    {
+      "version": 2,
+      "requested": 2,
+      "books": 2,
+      "rebuild": false,
+      "build_ms": 320.9,
+      "lock_wait_ms": 0.6,
+      "books_per_second": 6.23
+    },
+    {
+      "version": 3,
+      "requested": 1,
+      "books": 1,
+      "rebuild": false,
+      "build_ms": 300.8,
+      "lock_wait_ms": 0.4,
+      "books_per_second": 3.32
+    },
+    {
+      "version": 4,
+      "requested": 1,
+      "books": 1,
+      "rebuild": false,
+      "build_ms": 307.4,
+      "lock_wait_ms": 0.8,
+      "books_per_second": 3.25
+    },
+    {
+      "version": 5,
+      "requested": 3,
+      "books": 3,
+      "rebuild": false,
+      "build_ms": 433.2,
+      "lock_wait_ms": 0.6,
+      "books_per_second": 6.93
+    },
+    {
+      "version": 6,
+      "requested": 4,
+      "books": 4,
+      "rebuild": false,
+      "build_ms": 358.2,
+      "lock_wait_ms": 0.4,
+      "books_per_second": 11.17
+    },
+    {
+      "version": 7,
+      "requested": 5,
+      "books": 5,
+      "rebuild": false,
+      "build_ms": 489.3,
+      "lock_wait_ms": 0.4,
+      "books_per_second": 10.22
+    },
+    {
+      "version": 8,
+      "requested": 3,
+      "books": 3,
+      "rebuild": false,
+      "build_ms": 368.1,
+      "lock_wait_ms": 0.4,
+      "books_per_second": 8.15
+    },
+    {
+      "version": 9,
+      "requested": 5,
+      "books": 5,
+      "rebuild": false,
+      "build_ms": 596.2,
+      "lock_wait_ms": 0.5,
+      "books_per_second": 8.39
+    }
+  ]
+}
