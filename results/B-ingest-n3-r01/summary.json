@@ -1,0 +1,17 @@
+{
+  "run_id": "B-ingest-n3-r01",
+  "duration_s": 120,
+  "warmup_s": 10,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 34074,
+  "successes": 34044,
+  "correct": 34044,
+  "errors": 30,
+  "timeouts": 30,
+  "correct_queries_per_second": 283.7,
+  "requests_per_second": 283.95,
+  "mean_latency_ms": 33.41,
+  "p95_latency_ms": 51.224,
+  "max_latency_ms": 554.938
+}

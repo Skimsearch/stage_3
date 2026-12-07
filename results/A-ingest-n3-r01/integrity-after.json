@@ -1,0 +1,310 @@
+{
+  "generated_at_ms": 1796662197666,
+  "datalake": "data\\datalake-runs\\A-ingest-n3-r01",
+  "books_found": 25,
+  "ready": 25,
+  "incomplete": 0,
+  "integrity_ok": true,
+  "books": [
+    {
+      "book_id": 11,
+      "status": "READY",
+      "header": {
+        "size_bytes": 824,
+        "sha256": "1c21ef74ef8b76e84de7de6d5e4f40485569cd42dbc114b99263e0bfd861157f"
+      },
+      "body": {
+        "size_bytes": 154473,
+        "sha256": "65c5ebedfb6fe332d89574aae63286cf89f625a901be9f0ba31d7f981b020e53"
+      }
+    },
+    {
+      "book_id": 16,
+      "status": "READY",
+      "header": {
+        "size_bytes": 790,
+        "sha256": "4e88234e7c98d118441cb1d4439a810072e6fe5c614b13a80a3b57a3d0ea465b"
+      },
+      "body": {
+        "size_bytes": 269003,
+        "sha256": "8c42b0066984b8ebec6d0b384c37ad91d60cd9f13dc40a7577128e7d8cc32e65"
+      }
+    },
+    {
+      "book_id": 35,
+      "status": "READY",
+      "header": {
+        "size_bytes": 747,
+        "sha256": "b6ca4d4bfe9b18ec3fdde92d2c07ab7f916737d199d65d48f397f89175547c5d"
+      },
+      "body": {
+        "size_bytes": 184647,
+        "sha256": "cf3a9ec73a181d2a3773ab1e0898ab788f8a3fb598b138ca796de41e42ef5673"
+      }
+    },
+    {
+      "book_id": 36,
+      "status": "READY",
+      "header": {
+        "size_bytes": 758,
+        "sha256": "4a103b169091e0be223b95787339e41ba455c513eb837219d0c2299d6d7dfe39"
+      },
+      "body": {
+        "size_bytes": 346872,
+        "sha256": "8bb5bd363db385b4fb0eadd6efae65584982c2c373e5a05100a4092c329ca995"
+      }
+    },
+    {
+      "book_id": 46,
+      "status": "READY",
+      "header": {
+        "size_bytes": 912,
+        "sha256": "4920eb3f39e0e1bc3c37eb5b89bc36e94f41a7d8e5bc15e0c627b95276d3c91b"
+      },
+      "body": {
+        "size_bytes": 162256,
+        "sha256": "b9aa66fdb6819d47e90322f7aff01e4da31cf935a1bb3e6804a82d84400a575d"
+      }
+    },
+    {
+      "book_id": 55,
+      "status": "READY",
+      "header": {
+        "size_bytes": 774,
+        "sha256": "577f20974d194620beebe2703651c4ff33099388e2a8434905b75989917944fc"
+      },
+      "body": {
+        "size_bytes": 217454,
+        "sha256": "0b199b8cc6ad985fd3130728ec750943661d7e2346a507b57d1215313ff0a3fa"
+      }
+    },
+    {
+      "book_id": 74,
+      "status": "READY",
+      "header": {
+        "size_bytes": 811,
+        "sha256": "45424607949196d5b9e68348b9dcd6545d452afe7a61166eb386e6783d4ac1c7"
+      },
+      "body": {
+        "size_bytes": 414508,
+        "sha256": "4fb765a22979c0e342d1e5e4f507581552b54cea849babdabeb365624ec36cff"
+      }
+    },
+    {
+      "book_id": 76,
+      "status": "READY",
+      "header": {
+        "size_bytes": 825,
+        "sha256": "cfeb4d39c4de6abdcfc83b8952cdb504e751503b531a5618b1da1bc0726ac98e"
+      },
+      "body": {
+        "size_bytes": 602617,
+        "sha256": "7825906522705552db5355c6e4bf709876027de56383bd572aa497139f1fbf73"
+      }
+    },
+    {
+      "book_id": 84,
+      "status": "READY",
+      "header": {
+        "size_bytes": 964,
+        "sha256": "6c1fecc34b7c118e9637a81cc3d703138a0097f73b840e6d413b3baf69678f26"
+      },
+      "body": {
+        "size_bytes": 428891,
+        "sha256": "8e0c6ed6579d5ea0d1844d0e20a3ec6fadbed48e54ef93291dfadceb2f1f8069"
+      }
+    },
+    {
+      "book_id": 98,
+      "status": "READY",
+      "header": {
+        "size_bytes": 804,
+        "sha256": "6bd9b11305f0b60a5b829c5eee5d99b8bb15cdf82a14cc8a3a3a08d216b4a0dd"
+      },
+      "body": {
+        "size_bytes": 787401,
+        "sha256": "232652bd7cd0d32bad0b6d18000087133bfb8f8252d02094b9baa07b95106370"
+      }
+    },
+    {
+      "book_id": 113,
+      "status": "READY",
+      "header": {
+        "size_bytes": 764,
+        "sha256": "e62181b45bd85315164e94e399f5cf90893ce96b7abdde2bfd93d976eb0f42f5"
+      },
+      "body": {
+        "size_bytes": 455567,
+        "sha256": "876e277a8bd356f09b2f54771962627da3c4dee1fec9b02e55dc54eb9656f411"
+      }
+    },
+    {
+      "book_id": 120,
+      "status": "READY",
+      "header": {
+        "size_bytes": 792,
+        "sha256": "5e3705c2abc500a0bc8852d7e527f9bf8967ff7555f677b8e63b6ede5c573ae5"
+      },
+      "body": {
+        "size_bytes": 380097,
+        "sha256": "5d6d7391bb3c1093c74b1a36efa1f2964f6bee37f05cb080ec7f3cefcfc25327"
+      }
+    },
+    {
+      "book_id": 174,
+      "status": "READY",
+      "header": {
+        "size_bytes": 826,
+        "sha256": "8300f74abbf74ae7ebb33b242e6764fdbbd8234fd46468fbd905f4a1ffdb4a4b"
+      },
+      "body": {
+        "size_bytes": 445978,
+        "sha256": "cff1585005b24cf871b1aadec2b4413ecc742c8f926c6a39ab76322c2fcf19c0"
+      }
+    },
+    {
+      "book_id": 219,
+      "status": "READY",
+      "header": {
+        "size_bytes": 797,
+        "sha256": "045cb5ddc2d55f25ad48a67280865d0be722641ae6c91217fd9176d2243a07cf"
+      },
+      "body": {
+        "size_bytes": 217285,
+        "sha256": "98deb349aafc5d158ea4ea69266834f5744e458231b27bc5c87b6f4fb2e220f0"
+      }
+    },
+    {
+      "book_id": 345,
+      "status": "READY",
+      "header": {
+        "size_bytes": 805,
+        "sha256": "b9dd31dcd044c91bb9aa5bfb3b435ddebc876ce55f2cbec53e4e5bbdddda5131"
+      },
+      "body": {
+        "size_bytes": 870539,
+        "sha256": "184efaf5bfa4d3e92ba69e746dacc307315e8b29fce2ddaa88f72fb0fe6c1fe8"
+      }
+    },
+    {
+      "book_id": 1080,
+      "status": "READY",
+      "header": {
+        "size_bytes": 813,
+        "sha256": "068c7e14ac0d81432020a20316505dcf4d2b17843fc3ea1a9691a681a1a070cc"
+      },
+      "body": {
+        "size_bytes": 19848,
+        "sha256": "aa2044d2e735549074a277a75656e9c4e921639c90bf3bb9520ec589067fa3f9"
+      }
+    },
+    {
+      "book_id": 1260,
+      "status": "READY",
+      "header": {
+        "size_bytes": 837,
+        "sha256": "10b08801d5a0a743c446ffa1545f7e817c4d6fbc349bc0c46fadd6b172959cb2"
+      },
+      "body": {
+        "size_bytes": 1064962,
+        "sha256": "75f3831e40aaa056624c8f1c4c1ff5a7836e0ebb251b5d2927f9710e0bb80473"
+      }
+    },
+    {
+      "book_id": 1342,
+      "status": "READY",
+      "header": {
+        "size_bytes": 921,
+        "sha256": "23d51faa71af13b3c0fe6ae3b6684dfa76c94e53158de9755ac7b5d47cba1068"
+      },
+      "body": {
+        "size_bytes": 752441,
+        "sha256": "3a14b9791ab72e7eaf8f1280086d314c92a87d6ff5c2636fef8b7f0a4ca10645"
+      }
+    },
+    {
+      "book_id": 1400,
+      "status": "READY",
+      "header": {
+        "size_bytes": 812,
+        "sha256": "9b68622defd73c16437e9c3d08e57bd98a1ae76b67ef3dc6b9c1b333af73b220"
+      },
+      "body": {
+        "size_bytes": 1038404,
+        "sha256": "421683845fa9797f8d33b7f5d7fbc6fff588311803914d26264a7250ae14ad6f"
+      }
+    },
+    {
+      "book_id": 1661,
+      "status": "READY",
+      "header": {
+        "size_bytes": 864,
+        "sha256": "79ad0c28e564e662d5e2d56b0fccea9a8b05f1cfae1c74db250b527018a4b687"
+      },
+      "body": {
+        "size_bytes": 587714,
+        "sha256": "2b7238758a350af441475489c7db10b8d8e9686a3897b1acebd7e81723960f80"
+      }
+    },
+    {
+      "book_id": 1952,
+      "status": "READY",
+      "header": {
+        "size_bytes": 830,
+        "sha256": "25ee1ee28431df1fa4d4f698b41c3adc7c69cc899c83f18c42e98c987a908aa8"
+      },
+      "body": {
+        "size_bytes": 32743,
+        "sha256": "3b7d6015eb33dcf6b41303c3887b784b4a2e127f4361f1b94188f34ec11c6f50"
+      }
+    },
+    {
+      "book_id": 2542,
+      "status": "READY",
+      "header": {
+        "size_bytes": 848,
+        "sha256": "12101dcd76386d0323dd1dd953f0052a17d6ec242ba21590c26cb5aa6e84cd52"
+      },
+      "body": {
+        "size_bytes": 149220,
+        "sha256": "0b135fcad61f691c92a69f0295b2c49ba56a5ee86d28a6daed4fde02a3a9d672"
+      }
+    },
+    {
+      "book_id": 2701,
+      "status": "READY",
+      "header": {
+        "size_bytes": 824,
+        "sha256": "a1bb87bcd660349195249e1e87b009645cb706c9fedc89ac69a5c7bd55b776b8"
+      },
+      "body": {
+        "size_bytes": 1256485,
+        "sha256": "a2735e75d3a1a856ed2292fa20e8b1f3fe81ef1666b3a5819ca996022717d20e"
+      }
+    },
+    {
+      "book_id": 4300,
+      "status": "READY",
+      "header": {
+        "size_bytes": 775,
+        "sha256": "e46bc89d38d56408e564c7f04868f2bf8cbd3d3b79825f62ae19d040925eda37"
+      },
+      "body": {
+        "size_bytes": 1566603,
+        "sha256": "ebe8935ed4c2ac69895bcf7a61749b0061ccf9f54587e9141fc6c3898860cbb8"
+      }
+    },
+    {
+      "book_id": 5200,
+      "status": "READY",
+      "header": {
+        "size_bytes": 918,
+        "sha256": "9001ff882608f10a7afdc11cd1668afe1e4f94176d3579f778331381a0054ee3"
+      },
+      "body": {
+        "size_bytes": 121618,
+        "sha256": "0124902a764f354fb5a7659f75ba5c2f98b3e908b33beb8115cb218cd04ed0af"
+      }
+    }
+  ]
+}

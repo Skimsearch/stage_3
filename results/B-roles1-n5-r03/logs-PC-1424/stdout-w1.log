@@ -1,0 +1,90 @@
+ts=2026-12-07T16:35:17.761291400Z event=worker-starting workerId=w1 roles=index,search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-roles1-n5-r03
+ts=2026-12-07T16:35:18.839879200Z event=hazelcast-joined workerId=w1 cluster=skimsearch members=5
+ts=2026-12-07T16:35:18.888399300Z event=published-version-changed from=-1 to=5
+ts=2026-12-07T16:35:18.911398600Z event=hazelcast-reachable published=5
+ts=2026-12-07T16:35:18.948400300Z event=loaded-version-announced version=5
+ts=2026-12-07T16:35:19.488015300Z event=consul-registered service=search-w1
+search role started: worker=w1 port=7003 threads=50 design=B index=hazelcast maps hazelcast=[] consul=http://10.22.146.87:8500 as 10.22.146.88
+ts=2026-12-07T16:35:19.493013300Z event=role-started workerId=w1 role=search
+ts=2026-12-07T16:35:19.499027Z event=version-cleanup-started workerId=w1 intervalMs=30000 design=B
+ts=2026-12-07T16:35:19.500030400Z event=role-started workerId=w1 role=index design=B
+ts=2026-12-07T16:35:19.512661500Z event=task-enqueued workerId=w1 taskId=ingest-98 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:35:19.514758800Z event=task-enqueued workerId=w1 taskId=ingest-1342 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:35:19.516834100Z event=task-enqueued workerId=w1 taskId=ingest-1661 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:35:19.518395500Z event=task-enqueued workerId=w1 taskId=ingest-2701 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:35:19.520472600Z event=worker-loop-started workerId=w1 leaseTtlMs=4000 leaseRenewMs=1500 reaperIntervalMs=500
+ts=2026-12-07T16:35:19.521526800Z event=worker-ready workerId=w1 members=5
+ts=2026-12-07T16:35:19.575485400Z event=task-claimed workerId=w1 taskId=index-w3-1796661319293-1 type=index attempt=1 maxAttempts=3
+ts=2026-12-07T16:35:20.019308100Z event=index-version-built version=6 books=2 terms=15280 bytes=283799 ms=434
+ts=2026-12-07T16:35:20.022315Z event=index-candidate-announced version=6
+ts=2026-12-07T16:35:20.023314600Z event=index-build-finished version=6 requested=1 books=1 rebuild=false buildMs=436.5 lockWaitMs=7.5 booksPerSecond=2.29
+ts=2026-12-07T16:35:20.027314600Z event=task-completed workerId=w1 taskId=index-w3-1796661319293-1 type=index durationMs=449
+ts=2026-12-07T16:35:20.453439500Z worker=w1 req=ced2231e-133a-4982-9bed-2c88ac6cce1f method=GET path=/health/ready query=- status=200 version=null ms=10.715
+ts=2026-12-07T16:35:20.957471900Z event=loaded-version-announced version=8
+ts=2026-12-07T16:35:21.465444500Z worker=w1 req=b02e01d3-a7fb-4461-9ee1-b90dfbbff156 method=GET path=/health/ready query=- status=200 version=null ms=0.427
+ts=2026-12-07T16:35:21.625447500Z worker=w1 req=59081ca4-b0a8-4981-b2ef-6b81ec0e7dcd method=GET path=/health/ready query=- status=200 version=null ms=0.387
+ts=2026-12-07T16:35:21.960071100Z event=loaded-version-announced version=9
+ts=2026-12-07T16:35:22.466216200Z worker=w1 req=d6ee12b3-2c59-42b3-980a-a7af66cd3753 method=GET path=/health/ready query=- status=200 version=null ms=0.443
+ts=2026-12-07T16:35:22.527248200Z event=index-version-published version=9
+ts=2026-12-07T16:35:22.529244700Z event=published-version-changed from=5 to=9
+ts=2026-12-07T16:35:23.481701800Z worker=w1 req=0c27d84a-0c78-4ebf-a28f-230c50b8a80c method=GET path=/health/ready query=- status=200 version=null ms=0.376
+ts=2026-12-07T16:35:24.497997100Z worker=w1 req=c6484dc1-3c49-4615-abf2-4a7d59c81d1d method=GET path=/health/ready query=- status=200 version=null ms=0.464
+ts=2026-12-07T16:35:25.510197300Z worker=w1 req=df803739-ac89-4ec4-975a-b928cd6d27d5 method=GET path=/health/ready query=- status=200 version=null ms=0.535
+ts=2026-12-07T16:35:26.524507400Z worker=w1 req=a5b38d10-9936-42c8-8674-7e6d50a789fc method=GET path=/health/ready query=- status=200 version=null ms=0.501
+ts=2026-12-07T16:35:27.536546200Z worker=w1 req=f04390a6-d6e9-4640-91a7-e1537ca5f92d method=GET path=/health/ready query=- status=200 version=null ms=0.323
+ts=2026-12-07T16:35:28.558484900Z worker=w1 req=f8f31d60-f09a-47f2-8c96-fcf125787b8f method=GET path=/health/ready query=- status=200 version=null ms=0.369
+ts=2026-12-07T16:35:29.576890400Z worker=w1 req=0f2f3153-762b-46a4-b11f-d015bd66ed9f method=GET path=/health/ready query=- status=200 version=null ms=0.375
+ts=2026-12-07T16:35:30.593159Z worker=w1 req=b69d6b27-82bd-40a0-91aa-114669d9ef0c method=GET path=/health/ready query=- status=200 version=null ms=0.354
+ts=2026-12-07T16:35:31.606379900Z worker=w1 req=362d9536-7bde-4e56-89b4-91358d59d3d5 method=GET path=/health/ready query=- status=200 version=null ms=0.445
+ts=2026-12-07T16:35:32.617560300Z worker=w1 req=f2ca353b-ae10-4ed2-a127-6b70b219795e method=GET path=/health/ready query=- status=200 version=null ms=0.393
+ts=2026-12-07T16:35:33.627478700Z worker=w1 req=9261448f-a588-4c3b-83f2-b5f4934e7063 method=GET path=/health/ready query=- status=200 version=null ms=0.336
+ts=2026-12-07T16:35:34.647130100Z worker=w1 req=73591b60-50cc-4be5-83b1-d28bce1502cc method=GET path=/health/ready query=- status=200 version=null ms=0.378
+ts=2026-12-07T16:35:35.673464Z worker=w1 req=da8d19d4-48ec-441f-87b1-e99938831acf method=GET path=/health/ready query=- status=200 version=null ms=0.547
+ts=2026-12-07T16:35:36.692319200Z worker=w1 req=9e1845ec-b75b-4848-80e6-020b355c611a method=GET path=/health/ready query=- status=200 version=null ms=0.361
+ts=2026-12-07T16:35:37.709691Z worker=w1 req=c3a0f4ab-0ac1-4395-8da6-01ae9152f5d6 method=GET path=/health/ready query=- status=200 version=null ms=0.325
+ts=2026-12-07T16:35:38.732289200Z worker=w1 req=2acac88f-092a-450c-93a9-3b66e7fd4690 method=GET path=/health/ready query=- status=200 version=null ms=0.366
+ts=2026-12-07T16:35:39.751827400Z worker=w1 req=36231b22-1f3a-4c2a-aa5a-3e88169ba4ca method=GET path=/health/ready query=- status=200 version=null ms=0.534
+ts=2026-12-07T16:35:40.765152300Z worker=w1 req=42bbbfb8-63db-4530-8a08-788a43752a4e method=GET path=/health/ready query=- status=200 version=null ms=0.307
+ts=2026-12-07T16:35:41.770418900Z worker=w1 req=ad97e913-1421-418d-b1e8-a5050825d302 method=GET path=/health/ready query=- status=200 version=null ms=0.371
+ts=2026-12-07T16:35:42.786442600Z worker=w1 req=890866fb-8b15-45d7-967d-03fd3c33d17e method=GET path=/health/ready query=- status=200 version=null ms=0.462
+ts=2026-12-07T16:35:43.802262700Z worker=w1 req=73f409d8-ad4e-449c-84f2-34931a2346ec method=GET path=/health/ready query=- status=200 version=null ms=0.378
+ts=2026-12-07T16:35:44.820914400Z worker=w1 req=cd63d7e4-823b-45d8-bee4-2d31b3fc9a8e method=GET path=/health/ready query=- status=200 version=null ms=0.383
+ts=2026-12-07T16:35:45.836428100Z worker=w1 req=addd261a-f935-4abf-872b-102d7b54620c method=GET path=/health/ready query=- status=200 version=null ms=0.373
+ts=2026-12-07T16:35:46.856160800Z worker=w1 req=637cb537-6473-4ade-b684-030f440c8701 method=GET path=/health/ready query=- status=200 version=null ms=0.279
+ts=2026-12-07T16:35:47.872547700Z worker=w1 req=1b4da6f9-c027-426e-a48b-3b2c52e98acb method=GET path=/health/ready query=- status=200 version=null ms=0.320
+ts=2026-12-07T16:35:48.892076300Z worker=w1 req=780375b8-d6ca-4ced-b018-fb182a769a94 method=GET path=/health/ready query=- status=200 version=null ms=0.396
+ts=2026-12-07T16:35:50.137044300Z worker=w1 req=f16dab96-2812-4906-a426-df63cab84379 method=GET path=/health/ready query=- status=200 version=null ms=0.411
+ts=2026-12-07T16:35:51.152986800Z worker=w1 req=43e666b6-22c0-465b-bb08-66ed93c89475 method=GET path=/health/ready query=- status=200 version=null ms=0.370
+ts=2026-12-07T16:35:52.172192400Z worker=w1 req=e5604cab-3ffe-4990-bdfd-2d673b9d6d4b method=GET path=/health/ready query=- status=200 version=null ms=0.519
+ts=2026-12-07T16:35:53.190709300Z worker=w1 req=d6706411-755a-4ddf-b056-41c94129758f method=GET path=/health/ready query=- status=200 version=null ms=0.425
+ts=2026-12-07T16:35:54.205193200Z worker=w1 req=4fbffff8-aaaa-44bd-b0fd-5a0ca44b3840 method=GET path=/health/ready query=- status=200 version=null ms=0.313
+ts=2026-12-07T16:35:55.225335Z worker=w1 req=36ed989e-c63e-4269-a443-c942b87b15dd method=GET path=/health/ready query=- status=200 version=null ms=0.410
+ts=2026-12-07T16:35:56.240237600Z worker=w1 req=00f969b7-decf-4f5e-b40b-474dffa82fc6 method=GET path=/health/ready query=- status=200 version=null ms=0.372
+ts=2026-12-07T16:35:57.255912800Z worker=w1 req=ecd25a98-21b7-4fae-8882-ab295b6f596e method=GET path=/health/ready query=- status=200 version=null ms=0.318
+ts=2026-12-07T16:35:58.271877100Z worker=w1 req=99be35a0-539a-4a27-8f38-11a1cadce8c6 method=GET path=/health/ready query=- status=200 version=null ms=0.287
+ts=2026-12-07T16:35:59.289153200Z worker=w1 req=30e36c36-3bba-4261-a308-d54927659ad0 method=GET path=/health/ready query=- status=200 version=null ms=0.321
+ts=2026-12-07T16:36:00.305425100Z worker=w1 req=4f37f087-d23b-4377-87b1-6e475975a3b0 method=GET path=/health/ready query=- status=200 version=null ms=0.247
+ts=2026-12-07T16:36:01.322925100Z worker=w1 req=74635ea5-3cd2-4608-a424-2b0c5f7c93ad method=GET path=/health/ready query=- status=200 version=null ms=0.286
+ts=2026-12-07T16:36:02.340364600Z worker=w1 req=3a29520a-ccb4-4a04-bd0c-78e216630a70 method=GET path=/health/ready query=- status=200 version=null ms=0.281
+ts=2026-12-07T16:36:03.354086600Z worker=w1 req=9b933a3a-3579-41b9-960e-ad3ca49da150 method=GET path=/health/ready query=- status=200 version=null ms=0.262
+ts=2026-12-07T16:36:04.369739700Z worker=w1 req=a1eaeef7-efc8-4c48-b7ce-1be88b3de320 method=GET path=/health/ready query=- status=200 version=null ms=0.252
+ts=2026-12-07T16:36:05.397245600Z worker=w1 req=c5068405-b48e-4a50-bb64-fe16c1f2866b method=GET path=/health/ready query=- status=200 version=null ms=0.596
+ts=2026-12-07T16:36:06.408436500Z worker=w1 req=de8b98b8-5ab8-4960-a2c8-7ed0ceadf29c method=GET path=/health/ready query=- status=200 version=null ms=0.386
+ts=2026-12-07T16:36:07.425670900Z worker=w1 req=634235b7-06e3-48a4-b0a3-725d8ca60f10 method=GET path=/health/ready query=- status=200 version=null ms=0.323
+ts=2026-12-07T16:36:08.437539500Z worker=w1 req=2884850e-78ea-43b8-8fec-0294668da467 method=GET path=/health/ready query=- status=200 version=null ms=0.299
+ts=2026-12-07T16:36:09.456912700Z worker=w1 req=8874a2e0-572b-492a-915a-6643c1243129 method=GET path=/health/ready query=- status=200 version=null ms=0.315
+ts=2026-12-07T16:36:10.474664700Z worker=w1 req=f87d1423-7331-455d-ac08-b54e39d192c3 method=GET path=/health/ready query=- status=200 version=null ms=0.310
+ts=2026-12-07T16:36:11.487600Z worker=w1 req=79821925-aca9-4128-9d8f-c2119d92a033 method=GET path=/health/ready query=- status=200 version=null ms=0.410
+ts=2026-12-07T16:36:12.511152400Z worker=w1 req=afd9895c-124e-4a71-a77f-01988075e783 method=GET path=/health/ready query=- status=200 version=null ms=0.437
+ts=2026-12-07T16:36:13.525931300Z worker=w1 req=f4cd3036-0cec-4ba5-8e9e-4a70a0d642af method=GET path=/health/ready query=- status=200 version=null ms=0.278
+ts=2026-12-07T16:36:14.550234200Z worker=w1 req=aee48ee9-af14-43c8-b80f-b6f018208ce1 method=GET path=/health/ready query=- status=200 version=null ms=0.326
+ts=2026-12-07T16:36:15.555677100Z worker=w1 req=d693de48-2a14-4629-a7ef-01900c2ce7f0 method=GET path=/health/ready query=- status=200 version=null ms=0.321
+ts=2026-12-07T16:36:16.570349700Z worker=w1 req=b4591a4e-60e4-41e2-83f8-48685999c8e7 method=GET path=/health/ready query=- status=200 version=null ms=0.237
+ts=2026-12-07T16:36:17.590884500Z worker=w1 req=27723510-1c5b-46a5-b3fc-61b5a767b334 method=GET path=/health/ready query=- status=200 version=null ms=0.297
+ts=2026-12-07T16:36:18.607790600Z worker=w1 req=5a924eb3-b5e0-447c-846d-28952c9dbf48 method=GET path=/health/ready query=- status=200 version=null ms=0.456
+ts=2026-12-07T16:36:20.094156100Z worker=w1 req=898d30fe-0f0d-43b6-95b3-ea34ec977b12 method=GET path=/health/ready query=- status=200 version=null ms=0.382
+ts=2026-12-07T16:36:21.106903800Z worker=w1 req=8122eb5c-9145-4253-9df5-3c82d316c96b method=GET path=/health/ready query=- status=200 version=null ms=0.253
+ts=2026-12-07T16:36:22.122245500Z worker=w1 req=af66ba54-ad8b-4927-bc70-3a6ef3ea9b6d method=GET path=/health/ready query=- status=200 version=null ms=0.238
+ts=2026-12-07T16:36:23.132931Z worker=w1 req=c97ca617-ea6c-4a83-bf9a-31f284c67ec7 method=GET path=/health/ready query=- status=200 version=null ms=0.308
+ts=2026-12-07T16:36:24.142103600Z worker=w1 req=bd6b41dc-cc25-4b5b-abe3-48b2b4e724b4 method=GET path=/health/ready query=- status=200 version=null ms=0.347
+ts=2026-12-07T16:36:25.155300800Z worker=w1 req=5e0081bf-d1a8-4762-8806-05407ee4ed14 method=GET path=/health/ready query=- status=200 version=null ms=0.285

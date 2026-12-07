@@ -1,0 +1,17 @@
+{
+  "run_id": "A-baseline-n4-r01",
+  "duration_s": 60,
+  "warmup_s": 10,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 27545,
+  "successes": 27545,
+  "correct": 27545,
+  "errors": 0,
+  "timeouts": 0,
+  "correct_queries_per_second": 459.083,
+  "requests_per_second": 459.083,
+  "mean_latency_ms": 21.723,
+  "p95_latency_ms": 39.23,
+  "max_latency_ms": 117.125
+}

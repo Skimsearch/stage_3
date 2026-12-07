@@ -1,0 +1,112 @@
+dic 07, 2026 2:47:14 P. M. com.hazelcast.instance.impl.HazelcastInstanceFactory
+WARNING: Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+dic 07, 2026 2:47:14 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Interfaces is disabled, trying to pick one address from TCP-IP config addresses: [10.22.146.90, 10.22.146.88, 10.22.146.79, 10.22.146.80]
+dic 07, 2026 2:47:14 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Using public address: [10.22.146.88]:5701
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system.logo
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+    o    o     o     o---o   o--o o      o---o     o     o----o o--o--o
+    |    |    / \       /         |     /         / \    |         |
+    o----o       o     o   o----o |    o             o   o----o    |
+    |    |  *     \   /           |     \       *     \       |    |
+    o    o *       o o---o   o--o o----o o---o *       o o----o    o
+
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Copyright (c) 2008-2024, Hazelcast, Inc. All Rights Reserved.
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Hazelcast Platform 5.5.0 (20240725) starting at [10.22.146.88]:5701
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Cluster name: skimsearch
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.hazelcast.shaded.org.jctools.util.UnsafeAccess (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Please consider reporting this to the maintainers of class com.hazelcast.shaded.org.jctools.util.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+dic 07, 2026 2:47:14 P. M. com.hazelcast.system.security
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see security recommendations and the status of current config.
+dic 07, 2026 2:47:14 P. M. com.hazelcast.instance.impl.Node
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Using TCP/IP discovery
+dic 07, 2026 2:47:15 P. M. com.hazelcast.internal.diagnostics.Diagnostics
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Diagnostics disabled. To enable add -Dhazelcast.diagnostics.enabled=true to the JVM arguments.
+dic 07, 2026 2:47:15 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTING
+dic 07, 2026 2:47:17 P. M. com.hazelcast.internal.cluster.impl.TcpIpJoiner
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.79]:5701 is added to the blacklist.
+dic 07, 2026 2:47:17 P. M. com.hazelcast.internal.cluster.impl.TcpIpJoiner
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.90]:5701 is added to the blacklist.
+dic 07, 2026 2:47:17 P. M. com.hazelcast.internal.cluster.impl.TcpIpJoiner
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.80]:5701 is added to the blacklist.
+dic 07, 2026 2:47:18 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:1, ver:1} [
+	Member [10.22.146.88]:5701 - 838620c1-160a-4c24-b285-84f6ba1fbf08 this
+]
+
+dic 07, 2026 2:47:18 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTED
+dic 07, 2026 2:47:18 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initializing cluster partition table arrangement...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+dic 07, 2026 2:48:52 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.90:60028
+dic 07, 2026 2:48:52 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:2, ver:2} [
+	Member [10.22.146.88]:5701 - 838620c1-160a-4c24-b285-84f6ba1fbf08 this
+	Member [10.22.146.90]:5701 - a67a07bf-7dd0-4884-95f1-c41fb6a4d71d
+]
+
+dic 07, 2026 2:48:52 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 07, 2026 2:48:53 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Mon Dec 07 14:48:52 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=271)
+dic 07, 2026 2:50:05 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.79:59068
+dic 07, 2026 2:50:05 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:3, ver:3} [
+	Member [10.22.146.88]:5701 - 838620c1-160a-4c24-b285-84f6ba1fbf08 this
+	Member [10.22.146.90]:5701 - a67a07bf-7dd0-4884-95f1-c41fb6a4d71d
+	Member [10.22.146.79]:5701 - 33cb94c9-04ff-4780-aa65-8356dd9a79af
+]
+
+dic 07, 2026 2:50:05 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 07, 2026 2:50:06 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Mon Dec 07 14:50:05 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=542)
+dic 07, 2026 2:50:18 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.80:50101
+dic 07, 2026 2:50:18 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:4, ver:4} [
+	Member [10.22.146.88]:5701 - 838620c1-160a-4c24-b285-84f6ba1fbf08 this
+	Member [10.22.146.90]:5701 - a67a07bf-7dd0-4884-95f1-c41fb6a4d71d
+	Member [10.22.146.79]:5701 - 33cb94c9-04ff-4780-aa65-8356dd9a79af
+	Member [10.22.146.80]:5701 - c0715c01-f432-40a9-9478-035e16e898e4
+]
+
+dic 07, 2026 2:50:18 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Repartitioning cluster data. Migration tasks count: 271
+dic 07, 2026 2:50:18 P. M. com.hazelcast.internal.partition.impl.MigrationManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] All migration tasks have been completed. (repartitionTime=Mon Dec 07 14:50:18 WET 2026, plannedMigrations=271, completedMigrations=271, remainingMigrations=0, totalCompletedMigrations=813)

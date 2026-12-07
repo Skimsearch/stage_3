@@ -1,0 +1,82 @@
+{
+  "generated_at_ms": 1796659092429,
+  "datalake": "data\\datalake",
+  "books_found": 6,
+  "ready": 6,
+  "incomplete": 0,
+  "integrity_ok": true,
+  "books": [
+    {
+      "book_id": 11,
+      "status": "READY",
+      "header": {
+        "size_bytes": 824,
+        "sha256": "1c21ef74ef8b76e84de7de6d5e4f40485569cd42dbc114b99263e0bfd861157f"
+      },
+      "body": {
+        "size_bytes": 154513,
+        "sha256": "0c5b60ba22a8870b7b98e752733cc44d1dbc1fc147ff78e4a53e30eb9057b716"
+      }
+    },
+    {
+      "book_id": 84,
+      "status": "READY",
+      "header": {
+        "size_bytes": 964,
+        "sha256": "122756691934cb81820d50e249e41d633bfef50fdceb63342ba1e7ee447a6578"
+      },
+      "body": {
+        "size_bytes": 428938,
+        "sha256": "ce6735c1797ef9c45cfb34ed4e689815df56d44b71ca68001cfdae22b194a44b"
+      }
+    },
+    {
+      "book_id": 98,
+      "status": "READY",
+      "header": {
+        "size_bytes": 804,
+        "sha256": "6bd9b11305f0b60a5b829c5eee5d99b8bb15cdf82a14cc8a3a3a08d216b4a0dd"
+      },
+      "body": {
+        "size_bytes": 787431,
+        "sha256": "49f5a4763eba304ca1e76bb7e9053e3e706ceb5ca9556a1748a598d847ed994a"
+      }
+    },
+    {
+      "book_id": 1342,
+      "status": "READY",
+      "header": {
+        "size_bytes": 921,
+        "sha256": "23d51faa71af13b3c0fe6ae3b6684dfa76c94e53158de9755ac7b5d47cba1068"
+      },
+      "body": {
+        "size_bytes": 752502,
+        "sha256": "13482fe2647cc277276b140fde01d7e540845b32b4c8a207558c06fe3b855408"
+      }
+    },
+    {
+      "book_id": 1661,
+      "status": "READY",
+      "header": {
+        "size_bytes": 864,
+        "sha256": "79ad0c28e564e662d5e2d56b0fccea9a8b05f1cfae1c74db250b527018a4b687"
+      },
+      "body": {
+        "size_bytes": 587761,
+        "sha256": "1af3d7b17028d76010034500b00b5a3a59c1be0cf0ea07331a11583d6b973c06"
+      }
+    },
+    {
+      "book_id": 2701,
+      "status": "READY",
+      "header": {
+        "size_bytes": 849,
+        "sha256": "95a2744dbe6361d03e726660e1f9b06a7db8f62c20c9b0617e56e346b247b3a7"
+      },
+      "body": {
+        "size_bytes": 1278405,
+        "sha256": "898eb4b379f78ac587ba6f8393df84f1fd909f70d5f982e8622cbe9981fe512f"
+      }
+    }
+  ]
+}

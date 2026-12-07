@@ -1,0 +1,126 @@
+dic 07, 2026 4:17:59 P. M. com.hazelcast.instance.impl.HazelcastInstanceFactory
+WARNING: Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+dic 07, 2026 4:17:59 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Interfaces is disabled, trying to pick one address from TCP-IP config addresses: [10.22.146.90, 10.22.146.88, 10.22.146.79, 10.22.146.91, 10.22.146.80]
+dic 07, 2026 4:17:59 P. M. com.hazelcast.instance.AddressPicker
+INFO: [LOCAL] [skimsearch] [5.5.0] Using public address: [10.22.146.88]:5701
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system.logo
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+    o    o     o     o---o   o--o o      o---o     o     o----o o--o--o
+    |    |    / \       /         |     /         / \    |         |
+    o----o       o     o   o----o |    o             o   o----o    |
+    |    |  *     \   /           |     \       *     \       |    |
+    o    o *       o o---o   o--o o----o o---o *       o o----o    o
+
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Copyright (c) 2008-2024, Hazelcast, Inc. All Rights Reserved.
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Hazelcast Platform 5.5.0 (20240725) starting at [10.22.146.88]:5701
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Cluster name: skimsearch
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.hazelcast.shaded.org.jctools.util.UnsafeAccess (file:/C:/Users/Entrar/Desktop/stage_3/worker/target/worker.jar)
+WARNING: Please consider reporting this to the maintainers of class com.hazelcast.shaded.org.jctools.util.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+dic 07, 2026 4:17:59 P. M. com.hazelcast.system.security
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see security recommendations and the status of current config.
+dic 07, 2026 4:17:59 P. M. com.hazelcast.instance.impl.Node
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Using TCP/IP discovery
+dic 07, 2026 4:17:59 P. M. com.hazelcast.internal.diagnostics.Diagnostics
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Diagnostics disabled. To enable add -Dhazelcast.diagnostics.enabled=true to the JVM arguments.
+dic 07, 2026 4:17:59 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTING
+dic 07, 2026 4:17:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:62819 and /10.22.146.79:5701
+dic 07, 2026 4:17:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:62817 and /10.22.146.80:5701
+dic 07, 2026 4:17:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:62816 and /10.22.146.91:5701
+dic 07, 2026 4:17:59 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:62818 and /10.22.146.90:5701
+dic 07, 2026 4:17:59 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:5, ver:5} [
+	Member [10.22.146.79]:5701 - 6785b607-50ac-49ae-af8d-0cb57e19da16
+	Member [10.22.146.80]:5701 - a094a6fe-ca2f-427b-a9d3-08909d8921cc
+	Member [10.22.146.90]:5701 - bfbb94e4-3c49-4bc9-bd75-1de068d31061
+	Member [10.22.146.91]:5701 - ab0d4399-0fe4-468d-9e1f-8e146cebcd1b
+	Member [10.22.146.88]:5701 - d1a42c88-2243-4d9d-ba62-746a0ce0ad7c this
+]
+
+dic 07, 2026 4:17:59 P. M. com.hazelcast.core.LifecycleService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] [10.22.146.88]:5701 is STARTED
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+dic 07, 2026 4:19:45 P. M. com.hazelcast.client.impl.protocol.task.AuthenticationMessageTask
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Received auth from Connection[id=5, /10.22.146.88:5701->/10.22.146.88:64830, qualifier=null, endpoint=[10.22.146.88]:64830, remoteUuid=f92569c9-bd0a-4b82-9d5d-74e96e3bb254, alive=true, connectionType=JVM, planeIndex=-1], successfully authenticated, clientUuid: f92569c9-bd0a-4b82-9d5d-74e96e3bb254, client name: hz.client_1, client version: 5.5.0
+dic 07, 2026 4:20:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=1, /10.22.146.88:62817->/10.22.146.80:5701, qualifier=null, endpoint=[10.22.146.80]:5701, remoteUuid=a094a6fe-ca2f-427b-a9d3-08909d8921cc, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Exception in Connection[id=1, /10.22.146.88:62817->/10.22.146.80:5701, qualifier=null, endpoint=[10.22.146.80]:5701, remoteUuid=a094a6fe-ca2f-427b-a9d3-08909d8921cc, alive=true, connectionType=MEMBER, planeIndex=0], thread=hz.worker-w1.IO.thread-in-0
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:398)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:430)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:488)
+	at com.hazelcast.internal.networking.nio.NioInboundPipeline.process(NioInboundPipeline.java:115)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKey(NioThread.java:383)
+	at com.hazelcast.internal.networking.nio.NioThread.processSelectionKeys(NioThread.java:368)
+	at com.hazelcast.internal.networking.nio.NioThread.selectLoop(NioThread.java:294)
+	at com.hazelcast.internal.networking.nio.NioThread.executeRun(NioThread.java:249)
+	at com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111)
+
+dic 07, 2026 4:20:02 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.80:5701, timeout: 10000, bind-any: true
+dic 07, 2026 4:20:04 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.80:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.80:5701]
+dic 07, 2026 4:20:06 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.80:5701, timeout: 10000, bind-any: true
+dic 07, 2026 4:20:08 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.80:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.80:5701]
+dic 07, 2026 4:20:10 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connecting to /10.22.146.80:5701, timeout: 10000, bind-any: true
+dic 07, 2026 4:20:12 P. M. com.hazelcast.internal.partition.impl.PartitionStateManagerImpl
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Storing snapshot of partition assignments while removing UUID a094a6fe-ca2f-427b-a9d3-08909d8921cc
+dic 07, 2026 4:20:12 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:4, ver:6} [
+	Member [10.22.146.79]:5701 - 6785b607-50ac-49ae-af8d-0cb57e19da16
+	Member [10.22.146.90]:5701 - bfbb94e4-3c49-4bc9-bd75-1de068d31061
+	Member [10.22.146.91]:5701 - ab0d4399-0fe4-468d-9e1f-8e146cebcd1b
+	Member [10.22.146.88]:5701 - d1a42c88-2243-4d9d-ba62-746a0ce0ad7c this
+]
+
+dic 07, 2026 4:20:12 P. M. com.hazelcast.transaction.TransactionManagerService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Committing/rolling-back live transactions of [10.22.146.80]:5701, UUID: a094a6fe-ca2f-427b-a9d3-08909d8921cc
+dic 07, 2026 4:20:12 P. M. com.hazelcast.internal.server.tcp.TcpServerConnector
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Could not connect to: /10.22.146.80:5701. Reason: IOException[Connection refused: getsockopt to address /10.22.146.80:5701]
+dic 07, 2026 4:20:12 P. M. com.hazelcast.internal.server.tcp.TcpServerConnectionErrorHandler
+WARNING: [10.22.146.88]:5701 [skimsearch] [5.5.0] Removing connection to endpoint [10.22.146.80]:5701 Cause => java.io.IOException {Connection refused: getsockopt to address /10.22.146.80:5701}, Error-Count: 5
+dic 07, 2026 4:20:35 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Initialized new cluster connection between /10.22.146.88:5701 and /10.22.146.80:64250
+dic 07, 2026 4:20:35 P. M. com.hazelcast.internal.cluster.ClusterService
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] 
+
+Members {size:5, ver:7} [
+	Member [10.22.146.79]:5701 - 6785b607-50ac-49ae-af8d-0cb57e19da16
+	Member [10.22.146.90]:5701 - bfbb94e4-3c49-4bc9-bd75-1de068d31061
+	Member [10.22.146.91]:5701 - ab0d4399-0fe4-468d-9e1f-8e146cebcd1b
+	Member [10.22.146.88]:5701 - d1a42c88-2243-4d9d-ba62-746a0ce0ad7c this
+	Member [10.22.146.80]:5701 - cc6eda13-57e8-4167-af5e-bd9bc8914e02
+]
+
+dic 07, 2026 4:21:15 P. M. com.hazelcast.internal.server.tcp.TcpServerConnection
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Connection[id=5, /10.22.146.88:5701->/10.22.146.88:64830, qualifier=null, endpoint=[10.22.146.88]:64830, remoteUuid=f92569c9-bd0a-4b82-9d5d-74e96e3bb254, alive=false, connectionType=JVM, planeIndex=-1] closed. Reason: Connection closed by the other side
+dic 07, 2026 4:21:15 P. M. com.hazelcast.client.impl.ClientEndpointManager
+INFO: [10.22.146.88]:5701 [skimsearch] [5.5.0] Destroying ClientEndpoint{connection=Connection[id=5, /10.22.146.88:5701->/10.22.146.88:64830, qualifier=null, endpoint=[10.22.146.88]:64830, remoteUuid=f92569c9-bd0a-4b82-9d5d-74e96e3bb254, alive=false, connectionType=JVM, planeIndex=-1], clientUuid=f92569c9-bd0a-4b82-9d5d-74e96e3bb254, clientName=hz.client_1, authenticated=true, clientVersion=5.5.0, creationTime=1796660385560, latest clientAttributes=lastStatisticsCollectionTime=1796660475765,enterprise=false,clientType=JVM,clientVersion=5.5.0,clusterConnectionTimestamp=1796660385538,clientAddress=10.22.146.88,clientName=hz.client_1,credentials.principal=null,os.committedVirtualMemorySize=0,os.freePhysicalMemorySize=8683487232,os.freeSwapSpaceSize=0,os.maxFileDescriptorCount=0,os.openFileDescriptorCount=0,os.processCpuTime=0,os.systemLoadAverage=-1.0,os.totalPhysicalMemorySize=17045839872,os.totalSwapSpaceSize=0,runtime.availableProcessors=8,runtime.freeMemory=13567608,runtime.maxMemory=4263510016,runtime.totalMemory=29360128,runtime.uptime=98913,runtime.usedMemory=15792520, labels=[]}

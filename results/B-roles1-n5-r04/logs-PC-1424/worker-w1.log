@@ -1,0 +1,14 @@
+ts=2026-12-07T16:38:27.875708900Z event=worker-starting workerId=w1 roles=index,search cluster=skimsearch hzPort=5701 datalakeDir=data\datalake sharedIndexDir=data\shared-B\B-roles1-n5-r04
+ts=2026-12-07T16:38:28.875147900Z event=hazelcast-joined workerId=w1 cluster=skimsearch members=5
+ts=2026-12-07T16:38:29.539212300Z event=role-started workerId=w1 role=search
+ts=2026-12-07T16:38:29.546214900Z event=version-cleanup-started workerId=w1 intervalMs=30000 design=B
+ts=2026-12-07T16:38:29.546214900Z event=role-started workerId=w1 role=index design=B
+ts=2026-12-07T16:38:29.554213800Z event=task-enqueued workerId=w1 taskId=ingest-84 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:38:29.558213200Z event=task-enqueued workerId=w1 taskId=ingest-98 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:38:29.562214300Z event=task-enqueued workerId=w1 taskId=ingest-1342 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:38:29.565216400Z event=task-enqueued workerId=w1 taskId=ingest-1661 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:38:29.567214700Z event=task-enqueued workerId=w1 taskId=ingest-2701 type=ingest books=1 maxAttempts=3
+ts=2026-12-07T16:38:29.569214300Z event=worker-loop-started workerId=w1 leaseTtlMs=4000 leaseRenewMs=1500 reaperIntervalMs=500
+ts=2026-12-07T16:38:29.570215700Z event=worker-ready workerId=w1 members=5
+ts=2026-12-07T16:38:29.656244700Z event=task-claimed workerId=w1 taskId=index-w4-1796661509610-3 type=index attempt=1 maxAttempts=3
+ts=2026-12-07T16:38:30.636796400Z event=task-completed workerId=w1 taskId=index-w4-1796661509610-3 type=index durationMs=978
