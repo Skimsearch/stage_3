@@ -1,0 +1,38 @@
+{
+  "per_worker": {
+    "seed1": {
+      "books_downloaded": 14,
+      "first_claim_utc": "2026-12-07T16:45:38.559Z",
+      "last_download_utc": "2026-12-07T16:46:03.852Z",
+      "elapsed_s": 25.293,
+      "books_per_second": 0.554,
+      "busy_s": 12.889,
+      "books_per_busy_second": 1.086,
+      "megabytes_downloaded": 5.581,
+      "megabytes_per_second": 0.221
+    },
+    "w1": {
+      "books_downloaded": 11,
+      "first_claim_utc": "2026-12-07T16:42:19.696Z",
+      "last_download_utc": "2026-12-07T16:46:05.069Z",
+      "elapsed_s": 225.373,
+      "books_per_second": 0.049,
+      "busy_s": 16.747,
+      "books_per_busy_second": 0.657,
+      "megabytes_downloaded": 6.947,
+      "megabytes_per_second": 0.031
+    }
+  },
+  "all_logs_including_idle_gaps": {
+    "books_downloaded": 25,
+    "first_claim_utc": "2026-12-07T16:42:19.696Z",
+    "last_download_utc": "2026-12-07T16:46:05.069Z",
+    "elapsed_s": 225.373,
+    "books_per_second": 0.111,
+    "busy_s": 29.636,
+    "books_per_busy_second": 0.844,
+    "megabytes_downloaded": 12.528,
+    "megabytes_per_second": 0.056
+  },
+  "books_already_ready": 1
+}
