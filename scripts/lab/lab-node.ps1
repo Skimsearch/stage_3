@@ -15,6 +15,11 @@
   indexer builds version N+1 from the last version in ITS folder, so in the lab only w1 may index
   in design A (the script refuses -Roles with index on another node).
 
+  Scenario "ingest" (e.g. A-ingest-n3-r01) measures real downloads: w1 and seed1 use an EMPTY
+  datalake of their own for that run (data/datalake-runs/<RunId>) instead of data/datalake, so the
+  crawlers download every seeded book from Project Gutenberg. Both run on w1's machine, so they
+  share that folder and w1 can index what seed1 downloads.
+
   Before starting it stops every lab worker (worker.jar), index copy and monitor on this machine,
   so a stale worker never holds the ports. Each run gets fresh local folders.
 
@@ -32,6 +37,8 @@
   .\scripts\lab\lab-node.ps1 -Node seed1 -Run A-freshness-n3-r01     # on w1's machine, adds book 11
   .\scripts\lab\lab-node.ps1 -Node w2 -Run A-propagation-n3-r01 -Foreground   # Ctrl+C = clean leave
   .\scripts\lab\lab-node.ps1 -Node w2 -Run B-roles1-n5-r01 -Roles crawl,index,search -IndexBatchSize 1
+  .\scripts\lab\lab-node.ps1 -Node w1 -Run A-ingest-n3-r01                      # empty datalake, downloads the corpus
+  .\scripts\lab\lab-node.ps1 -Node seed1 -Run A-ingest-n3-r01 -FreshBooks "11,16,46"
   .\scripts\lab\lab-node-stop.ps1                                     # stop everything on this machine
 #>
 param(
@@ -49,10 +56,11 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location (Resolve-Path "$PSScriptRoot\..\..")
 
-if ($Run -notmatch '^(A|B)-(baseline|fault1|fault2|fault3|freshness|propagation|roles\d)-n([3-5])-r(\d\d)$') {
+if ($Run -notmatch '^(A|B)-(baseline|fault1|fault2|fault3|freshness|propagation|roles\d|ingest)-n([3-5])-r(\d\d)$') {
     throw "Run ID '$Run' must look like A-baseline-n3-r01 (design A|B, n3..n5)"
 }
 $design = $Matches[1]
+$scenario = $Matches[2]
 $size = [int]$Matches[3]
 
 # -Roles crawl,index,search arrives as an array; "crawl,index,search" (quoted) as one string
@@ -111,7 +119,7 @@ $opts = @{
     RunId = $Run
     HzMembers = $members
     LocalDir = "data/local/$Run-$Node"
-    DatalakeDir = "data/datalake"
+    DatalakeDir = $(if ($scenario -eq "ingest") { "data/datalake-runs/$Run" } else { "data/datalake" })
     Roles = $roleText
     IndexBatchSize = $IndexBatchSize
 }
@@ -119,6 +127,12 @@ $opts = @{
 if ($Node -ne "seed1") {
     Stop-Ours
     Remove-Item -Recurse -Force "data/local/$Run-$Node" -ErrorAction SilentlyContinue
+}
+
+if ($scenario -eq "ingest" -and $Node -eq "w1") {
+    # a fresh, empty datalake for this run: every seeded book must be downloaded
+    Remove-Item -Recurse -Force "data/datalake-runs/$Run" -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force -Path "data/datalake-runs/$Run" | Out-Null
 }
 
 if ($Node -eq "seed1") {
@@ -161,7 +175,7 @@ if ($Node -eq "seed1") {
         $opts.SearchAdvertiseHost = $ip.$Node
         $opts.ConsulUrl = "http://$($ip.gateway):8500"
     }
-    if (($roleList -contains "crawl" -or $roleList -contains "index") -and
+    if (($roleList -contains "crawl" -or $roleList -contains "index") -and $scenario -ne "ingest" -and
         -not (Test-Path "data/datalake/batch")) {
         Write-Warning "$Node has the role crawl/index but data/datalake has no corpus: run lab-setup.ps1 -DatalakeZip first."
     }
