@@ -1,0 +1,17 @@
+{
+  "run_id": "B-roles1-n5-r01",
+  "duration_s": 60,
+  "warmup_s": 10,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 24700,
+  "successes": 22822,
+  "correct": 22822,
+  "errors": 1878,
+  "timeouts": 38,
+  "correct_queries_per_second": 380.367,
+  "requests_per_second": 411.667,
+  "mean_latency_ms": 22.547,
+  "p95_latency_ms": 42.125,
+  "max_latency_ms": 1694.167
+}
