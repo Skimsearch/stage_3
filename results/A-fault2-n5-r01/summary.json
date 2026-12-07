@@ -1,0 +1,17 @@
+{
+  "run_id": "A-fault2-n5-r01",
+  "duration_s": 120,
+  "warmup_s": 10,
+  "concurrency": 10,
+  "timeout_s": 2.0,
+  "requests": 50039,
+  "successes": 50035,
+  "correct": 50035,
+  "errors": 4,
+  "timeouts": 0,
+  "correct_queries_per_second": 416.958,
+  "requests_per_second": 416.992,
+  "mean_latency_ms": 23.914,
+  "p95_latency_ms": 43.398,
+  "max_latency_ms": 1050.212
+}
