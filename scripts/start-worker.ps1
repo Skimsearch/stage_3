@@ -73,7 +73,7 @@ if ($Background) {
         -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput $stdout -RedirectStandardError $stderr
     $proc.Id | Out-File -FilePath "$logDir/pid-$WorkerId.txt" -Encoding ascii
-    Write-Host "Worker '$WorkerId' arrancado en segundo plano (roles=$Roles, hzPort=$HzPort)" -ForegroundColor Cyan
+    Write-Host "Worker '$WorkerId' started in the background (roles=$Roles, hzPort=$HzPort)" -ForegroundColor Cyan
 } else {
     java "-Dworker.id=$WorkerId" -jar $jarPath
 }

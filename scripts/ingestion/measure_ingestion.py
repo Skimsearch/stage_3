@@ -72,7 +72,9 @@ def summarise(claims, done, datalake, busy=None):
     if datalake and all(s is not None for s in sizes):
         mb = sum(sizes) / 1e6
         out["megabytes_downloaded"] = round(mb, 3)
-        out["megabytes_per_second"] = round(mb / span, 3)
+        out["megabytes_per_second"] = round(mb / span, 3)           # wall clock, includes idle time
+        if busy:
+            out["megabytes_per_busy_second"] = round(mb / busy, 3)  # the figure to report
     return out
 
 

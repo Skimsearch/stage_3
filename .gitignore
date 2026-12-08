@@ -1,6 +1,8 @@
 target/
 *.class
 *.log
+# raw logs of the experiments are part of the deliverable
+!results/**/*.log
 logs/
 data/
 .idea/
