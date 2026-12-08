@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 mvn clean package -DskipTests
 if ($LASTEXITCODE -ne 0) {
-    throw "Error en la compilación de Maven (código $LASTEXITCODE)"
+    throw "Maven build failed (exit code $LASTEXITCODE)"
 }
-Write-Host "Build completado: worker/target/worker.jar listo." -ForegroundColor Green
+Write-Host "Build finished: worker/target/worker.jar is ready." -ForegroundColor Green

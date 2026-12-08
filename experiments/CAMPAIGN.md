@@ -1,5 +1,10 @@
 # Stage 3 Experiment Campaign
 
+> **Plan written before the laboratory sessions.** Not everything below was run: there were two
+> repetitions of the n3 baseline and fault1 runs and one of n4, n5, fault2, freshness and ingest;
+> no three-node failure and no `fault3` runs. The runs actually made, and the report table each
+> one supports, are listed in the main [README](../README.md#results).
+
 ## Objective
 
 Compare Design A and Design B under equivalent workloads, scaling conditions and

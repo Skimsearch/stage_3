@@ -46,7 +46,7 @@ In both designs a new version becomes visible in two steps: Indexing announces a
               index  <-- datalake <-- crawl      (worker w1)
 ```
 
-The gateway, Consul and Consul Template are supporting infrastructure, not workers. Their configuration is in `deploy/gateway/` (see `deploy/gateway/README.md`); `deploy/README.md` has more detailed diagrams of both designs.
+The gateway, Consul and Consul Template are supporting infrastructure, not workers. Their configuration is in `deploy/gateway/` (see `deploy/gateway/README.md`). The settings that `lab-node.ps1` applies for each design are documented in `deploy/design-a.env` and `deploy/design-b.env`. `deploy/README.md` has more detailed diagrams of both designs and a reference deployment with shared storage, which is not the laboratory setup.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ The gateway, Consul and Consul Template are supporting infrastructure, not worke
 | Python | 3.x (lab: 3.14) | load generator, measurement scripts, index copy in design A |
 | PowerShell | Windows PowerShell 5.1 | all scripts |
 | Hazelcast | 5.5.0 (embedded in `worker.jar`) | — |
-| Consul, Consul Template, Nginx | Consul 1.20.1, Consul Template 0.39.1, Nginx 1.26 | gateway computer only |
+| Consul, Consul Template, Nginx | Consul 1.20.1 and Consul Template 0.39.1 (tested locally; the lab versions were not recorded), Nginx 1.26.3 | gateway computer only |
 
 Network: every computer must reach the others on ports 5701 (Hazelcast) and 7003 (Search), and the gateway on 8080 (Nginx) and 8500 (Consul). In design A the search nodes also reach `w1` on 8000 (index files over HTTP), and in the freshness and ingest runs the second crawler `seed1` uses Hazelcast port 5702 on `w1`'s computer.
 
@@ -144,7 +144,7 @@ In design A, `w1` also serves its index folder over HTTP (port 8000) and each se
 .\scripts\lab\lab-save.ps1 -RunId <RunId> -UsbPath "$HOME\Downloads\skimsearch-results"
 ```
 
-`lab-save.ps1` copies the logs to `results/<RunId>/` and pushes them to the branch `lab-results-<date>`. Save one computer at a time to avoid rejected pushes. The repository ignores `*.log`, so `lab-save.ps1` does **not** push the worker and gateway logs: add them with `git add -f results/<RunId>` before committing.
+`lab-save.ps1` copies the logs to `results/<RunId>/` and pushes them to the branch `lab-results-<date>`. Save one computer at a time to avoid rejected pushes. `.gitignore` ignores `*.log` except under `results/`, so the worker and gateway logs are pushed too. `lab-save.ps1` copies the gateway log of the run (`deploy/gateway/logs/gateway-<RunId>.log`) and never overwrites a saved log with a smaller one. Both fixes came after the laboratory sessions, which is why some logs are missing (see below).
 
 ## Running the experiments
 
@@ -187,6 +187,8 @@ Raw results are in `results/<RunId>/`: `summary.json` and `requests.csv` from th
 | Discovery propagation | `A-propagation-n3-r02`, `B-propagation-n3-r01` |
 | Task takeover (one computer, before the lab) | `resultados-worker.md` (`scripts/run-failover-experiment.ps1`) |
 
+Other evidence: `results/lab-check/` holds the output of `lab-check.ps1` on the laboratory computers (IP addresses and installed tools, taken before the setup).
+
 Not used: `A-propagation-n3-r01` (wrong probe URL, every request 404) and `A-freshness-n3-r01` (the book was added before the load). Loads that failed because of the gateway were discarded and are not in the repository.
 
 **Missing logs.** The gateway logs of `A/B-baseline-n4-r01`, `A/B-baseline-n5-r01`, `A/B-fault2-n5-r01`, `A-ingest-n3-r01` and `B-roles1-n5-r01`/`r02` are empty (0 bytes): the gateway log was rotated correctly, but `lab-save.ps1` ran after the rotation and copied the new, empty `gateway.log` over the good copy in `results/<RunId>/`. For those runs the backend that answered every request is in the `backend` column of `requests.csv`, which is the search evidence of the node-by-task matrix. Of the 7 December worker logs only those of `w1` and `seed1` (`logs-PC-1424/`) were kept.
@@ -206,10 +208,11 @@ crawl/            Crawling role (Gutenberg download, datalake)
 index/            Indexing role (designs A and B, publication, version cleanup)
 search/           Search role (HTTP API, readers for A and B, Consul registration)
 worker/           Worker program: roles, task queue, leases, reaper
-deploy/           Deployment guide and gateway configuration (Nginx, Consul Template)
+deploy/           Deployment guide, gateway configuration (Nginx, Consul Template), design-a.env, design-b.env
 docs/             Design B contract
-experiments/      Queries, expected results, campaign plan
+experiments/      Queries, expected results, campaign plan, corpus (queries.txt is only for doc-count-series.ps1, not used in the runs)
 scripts/lab/      Lab scripts: setup, check, start/stop nodes, save results, index copy
+scripts/dev/      Development utility (PublishVersion.java: publishes an index version by hand)
 scripts/          Load, faults, integrity, measurement and report scripts
 results/          Raw results of every run, by run ID
 ```

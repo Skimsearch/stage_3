@@ -1,5 +1,13 @@
 # Deployment Guide — SkimSearch Stage 3
 
+> **Reference deployment.** This guide describes the general deployment with a shared network
+> folder (NFS/SMB) for the datalake and the design A index files. The laboratory had no shared
+> folder: there, each worker had a local datalake, design A copied the index over HTTP, every
+> worker used ports 5701 and 7003 on its own computer, and the nodes were started with
+> `scripts/lab/lab-node.ps1`. That laboratory deployment, used for every reported result, is in
+> the main [README](../README.md#deploying-in-the-laboratory). The configuration of each design
+> in the laboratory is in [`design-a.env`](design-a.env) and [`design-b.env`](design-b.env).
+
 Distributed ingestion, indexing, and search system executed via a **single binary (`worker.jar`)** that dynamically activates roles by configuration and coordinates tasks, leases, and index version metadata across a **Hazelcast (`skimsearch`)** cluster.
 
 ---
@@ -196,7 +204,7 @@ Produces the self-contained executable JAR at `worker/target/worker.jar`.
 
 ---
 
-## 6. Lab Deployment (Multiple Machines)
+## 6. Deployment on Several Machines with Shared Storage (reference; not the laboratory setup)
 
 ### Step A — Gateway Node (Consul + Nginx)
 On the machine acting as gateway, follow [`deploy/gateway/README.md`](gateway/README.md) to start Consul Server, `consul-template`, and Nginx.

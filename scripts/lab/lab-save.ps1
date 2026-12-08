@@ -27,9 +27,24 @@ if (Test-Path "logs/$RunId") {
     Copy-Item -Path "logs/$RunId/*" -Destination $logDest -Recurse -Force
 }
 
-# gateway access log (only exists on the gateway machine)
-if (Test-Path "deploy/gateway/logs/gateway.log") {
-    Copy-Item "deploy/gateway/logs/gateway.log" "$dest/gateway-$env:COMPUTERNAME.log" -Force
+# gateway access log (only exists on the gateway machine). Prefer the log already rotated for
+# this run (deploy/gateway/logs/gateway-<RunId>.log); otherwise the current gateway.log. Never
+# replace a saved log with a smaller file: after a rotation gateway.log is new and almost empty.
+$gwSaved = "$dest/gateway-$env:COMPUTERNAME.log"
+$gwSource = $null
+if (Test-Path "deploy/gateway/logs/gateway-$RunId.log") {
+    $gwSource = "deploy/gateway/logs/gateway-$RunId.log"
+} elseif (Test-Path "deploy/gateway/logs/gateway.log") {
+    $gwSource = "deploy/gateway/logs/gateway.log"
+}
+if ($gwSource) {
+    $newSize = (Get-Item $gwSource).Length
+    $oldSize = if (Test-Path $gwSaved) { (Get-Item $gwSaved).Length } else { -1 }
+    if ($newSize -gt $oldSize) {
+        Copy-Item $gwSource $gwSaved -Force
+    } else {
+        Write-Warning "Kept $gwSaved ($oldSize bytes): $gwSource is not larger ($newSize bytes)."
+    }
 }
 
 $ips = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
@@ -57,7 +72,7 @@ if (-not $NoPush) {
     git fetch origin
     $remote = git ls-remote --heads origin $Branch
     if ($remote) { git checkout -B $Branch "origin/$Branch" } else { git checkout -B $Branch }
-    git add -- $dest
+    git add -- $dest            # *.log under results/ are not ignored (.gitignore)
     git commit -m "results: $RunId from $env:COMPUTERNAME"
     git push -u origin $Branch
     if ($LASTEXITCODE -ne 0) {

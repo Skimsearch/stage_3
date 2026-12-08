@@ -21,14 +21,14 @@ public class AnalyzeWorkerLogs {
 
     public static void main(String[] args) throws IOException {
         if (args.length < 1) {
-            System.err.println("Uso: java scripts/worker/AnalyzeWorkerLogs.java <RUN_ID>");
+            System.err.println("Usage: java scripts/worker/AnalyzeWorkerLogs.java <RUN_ID>");
             System.exit(1);
         }
 
         String runId = args[0];
         Path logDir = Path.of("logs", runId);
         if (!Files.isDirectory(logDir)) {
-            System.err.println("No existe el directorio: " + logDir.toAbsolutePath());
+            System.err.println("Folder not found: " + logDir.toAbsolutePath());
             System.exit(1);
         }
 
@@ -95,8 +95,8 @@ public class AnalyzeWorkerLogs {
             }
         }
 
-        System.out.println("\n=== MATRIZ TRABAJADOR x TAREA (" + runId + ") ===");
-        System.out.print("| Tarea |");
+        System.out.println("\n=== WORKER x TASK MATRIX (" + runId + ") ===");
+        System.out.print("| Task |");
         for (String w : workers) {
             System.out.print(" " + w + " |");
         }
@@ -116,11 +116,11 @@ public class AnalyzeWorkerLogs {
             System.out.println();
         }
 
-        System.out.println("\n=== TIEMPOS DE RELEVO ANTE CAIDA (FAILOVER) ===");
+        System.out.println("\n=== FAILOVER TAKEOVER TIMES ===");
         if (failoverRows.isEmpty()) {
-            System.out.println("No se detectaron tareas retomadas por otro trabajador en este RUN_ID.");
+            System.out.println("No task was taken over by another worker in this RUN_ID.");
         } else {
-            System.out.println("| Tarea | Relevo | ts_requeued | ts_reclaimed | Desde claim original | Desde requeue |");
+            System.out.println("| Task | Takeover | ts_requeued | ts_reclaimed | Since original claim | Since requeue |");
             System.out.println("|---|---|---|---|---|---|");
             failoverRows.forEach(System.out::println);
         }

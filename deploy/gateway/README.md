@@ -43,15 +43,32 @@ resolves to `127.0.1.1`, an address no other machine can reach.
 
 Stop: `nginx -p . -c nginx.conf -s stop`, then Ctrl+C in the other windows.
 
-## Lab (several machines)
+## Lab (several machines), as used in the experiments
 
-* One Consul server, on the gateway machine:
-  `consul agent -server -bootstrap-expect=1 -data-dir consul-data -bind <gateway-ip> -client 0.0.0.0 -ui`
-* One Consul client on every worker machine:
-  `consul agent -data-dir consul-data -bind <worker-ip> -retry-join <gateway-ip>`
-* Each Search registers with the Consul agent on its own machine
-  (`CONSUL_URL=http://127.0.0.1:8500`) and must set `SEARCH_ADVERTISE_HOST` to its own IP.
-* Consul Template and Nginx run only on the gateway machine.
+Consul, Consul Template and Nginx run only on the gateway machine, each in its own window and
+with all three on the PATH. `consul agent -server` failed on the lab accounts ("Access is
+denied"), so the lab used one agent in `-dev` mode, reachable from the other machines:
+
+```
+# window 1
+consul agent -dev -bind <gateway-ip> -client 0.0.0.0 -ui
+# window 2, from deploy\gateway
+New-Item -ItemType Directory -Force logs, temp
+consul-template -config consul-template.hcl -once   # the nginx reload error is expected here
+nginx -p . -c nginx.conf
+# window 3, from deploy\gateway
+consul-template -config consul-template.hcl
+```
+
+* Consul Template exits (code 14) if Nginx is not running, and Nginx does not start without
+  the `logs` and `temp` folders, hence the order.
+* Start Nginx only once: with two Nginx masters, one kept serving an empty upstream.
+* Each Search registers directly with the agent on the gateway
+  (`CONSUL_URL=http://<gateway-ip>:8500`) and sets `SEARCH_ADVERTISE_HOST` to its own IP.
+
+A production setup would run a Consul server cluster and one client agent per worker machine
+(`consul agent -data-dir consul-data -bind <worker-ip> -retry-join <gateway-ip>`), with each
+Search registering with its local agent.
 
 Consul and Nginx are supporting infrastructure, not application workers: if the gateway
 machine fails, the public API is down even if every Search is healthy.
