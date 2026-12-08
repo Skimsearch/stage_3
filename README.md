@@ -59,7 +59,7 @@ The gateway, Consul and Consul Template are supporting infrastructure, not worke
 | Hazelcast | 5.5.0 (embedded in `worker.jar`) | — |
 | Consul, Consul Template, Nginx | Consul 1.20.1, Consul Template 0.39.1, Nginx 1.26 | gateway computer only |
 
-Network: every computer must reach the others on ports 5701 (Hazelcast) and 7003 (Search), and the gateway on 8080 and 8500.
+Network: every computer must reach the others on ports 5701 (Hazelcast) and 7003 (Search), and the gateway on 8080 (Nginx) and 8500 (Consul). In design A the search nodes also reach `w1` on 8000 (index files over HTTP), and in the freshness and ingest runs the second crawler `seed1` uses Hazelcast port 5702 on `w1`'s computer.
 
 ## Build and test
 
@@ -96,22 +96,29 @@ The scripts in `scripts/lab/` start each node with the right configuration. A ru
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 mvn clean package
-.\scripts\lab\lab-setup.ps1 -DatalakeZip <path to skimsearch-corpus-stage1-fallback.zip>
+.\scripts\lab\lab-setup.ps1 -DatalakeZip experiments\corpus\skimsearch-corpus-stage1-fallback.zip
 copy scripts\lab\lab-ips.example.json scripts\lab\lab-ips.json   # then write the real IPs
 .\scripts\lab\lab-check.ps1
 ```
 
 `lab-ips.json` lists the gateway and `w1`..`w5` (it is not committed).
 
-**2. On the gateway computer**, from `deploy\gateway`, with Consul, Consul Template and Nginx on the `PATH`:
+**2. On the gateway computer**, with Consul, Consul Template and Nginx on the `PATH` of every window. The order matters: Consul Template exits (code 14) if Nginx is not running, and Nginx does not start without its `logs` and `temp` folders.
 
 ```powershell
-consul agent -server -bootstrap-expect=1 -data-dir consul-data -bind <gateway-ip> -client 0.0.0.0
-consul-template -config consul-template.hcl
+# window 1
+consul agent -dev -bind <gateway-ip> -client 0.0.0.0 -ui
+
+# window 2, from deploy\gateway
+New-Item -ItemType Directory -Force logs, temp
+consul-template -config consul-template.hcl -once   # writes the upstream file; the nginx reload error is expected here
 nginx -p . -c nginx.conf
+
+# window 3, from deploy\gateway
+consul-template -config consul-template.hcl
 ```
 
-Start Nginx only once, and keep Nginx on the `PATH` of the Consul Template window: Consul Template reloads Nginx whenever the set of ready search nodes changes.
+`consul agent -server` failed on the lab accounts ("Access is denied"), so the lab used `-dev`. Start Nginx only once (two Nginx masters left one serving an empty upstream in the lab), and keep Nginx on the `PATH` of the Consul Template window: Consul Template reloads Nginx whenever the set of ready search nodes changes. Before each load, check that `curl.exe -i "http://<gateway-ip>:8080/search?q=whale"` returns `200` with an `X-Backend-Id`.
 
 **3. Start the workers** — `w1` first, then the others — with the same run ID on every computer:
 
@@ -137,11 +144,15 @@ In design A, `w1` also serves its index folder over HTTP (port 8000) and each se
 .\scripts\lab\lab-save.ps1 -RunId <RunId> -UsbPath "$HOME\Downloads\skimsearch-results"
 ```
 
-`lab-save.ps1` copies the logs to `results/<RunId>/` and pushes them to the branch `lab-results-<date>`. Save one computer at a time to avoid rejected pushes.
+`lab-save.ps1` copies the logs to `results/<RunId>/` and pushes them to the branch `lab-results-<date>`. Save one computer at a time to avoid rejected pushes. The repository ignores `*.log`, so `lab-save.ps1` does **not** push the worker and gateway logs: add them with `git add -f results/<RunId>` before committing.
 
 ## Running the experiments
 
-All commands from the repository root. Workload: corpus `skimsearch-corpus-stage1-fallback.zip` (books 84, 98, 1342, 1661, 2701 and 11), queries `experiments/queries-stage1-fallback.txt`, expected results `experiments/expected/search-results-stage1-fallback.json`.
+All commands from the repository root.
+
+**Dataset.** `experiments/corpus/skimsearch-corpus-stage1-fallback.zip` contains books 84, 98, 1342, 1661, 2701 and 11 in the datalake layout (`datalake/batch/0-999/{id}.header.txt` and `.body.txt`), taken from our Stage 1 download of Project Gutenberg (public domain). `lab-setup.ps1 -DatalakeZip` unpacks it into `data/datalake`. The same books can be obtained again by seeding their IDs to a worker with the `crawl` role (e.g. `-Corpus "84,98,1342,1661,2701"`), but Gutenberg's current files differ by a few bytes, so the expected results apply to the zip. Queries: `experiments/queries-stage1-fallback.txt`; expected results: `experiments/expected/search-results-stage1-fallback.json`.
+
+The ingest runs download from Gutenberg into an empty datalake: `w1` the five corpus books, then `seed1` these 20 books during the load: `11,16,35,36,46,55,74,76,113,120,174,219,345,1080,1260,1400,1952,2542,4300,5200`.
 
 | Step | Command |
 |---|---|
@@ -155,6 +166,7 @@ All commands from the repository root. Workload: corpus `skimsearch-corpus-stage
 | Freshness | `python scripts/freshness/measure_freshness.py --requests results/<RunId>/requests.csv --index-log logs/<RunId>/stdout-w1.log --out results/<RunId>` |
 | Hazelcast placement (B) | `.\scripts\placement.ps1 -Addresses "<w1-ip>:5701" -Watch -DurationSec 90 -RunId <RunId>` |
 | Node-by-task matrix | `python scripts/report/node_task_matrix.py results/<RunId> [results/<RunId2> ...]` |
+| Discovery propagation (JDK only, no build) | `java scripts/search/PropagationProbe.java --gateway http://<gateway>:8080 --consul http://<gateway>:8500 --run-id <RunId> --query whale --rate 20 --out results`; type marks such as `kill w2` or `start w2` in its console and `end` to finish |
 
 Scenarios: `baseline` (healthy cluster), `fault1` (one search node killed during the load), `fault2` (two killed together), `freshness` (one book added during the load), `ingest` (empty datalake, 20 books downloaded during the load, one node killed), `propagation` (a node leaves, restarts and is killed), `roles` (workers with combined roles).
 
@@ -177,11 +189,13 @@ Raw results are in `results/<RunId>/`: `summary.json` and `requests.csv` from th
 
 Not used: `A-propagation-n3-r01` (wrong probe URL, every request 404) and `A-freshness-n3-r01` (the book was added before the load). Loads that failed because of the gateway were discarded and are not in the repository.
 
+**Missing logs.** The gateway logs of `A/B-baseline-n4-r01`, `A/B-baseline-n5-r01`, `A/B-fault2-n5-r01`, `A-ingest-n3-r01` and `B-roles1-n5-r01`/`r02` are empty (0 bytes): the log rotation between runs did not work on the gateway. For those runs the backend that answered every request is in the `backend` column of `requests.csv`, which is the search evidence of the node-by-task matrix. Of the 7 December worker logs only those of `w1` and `seed1` (`logs-PC-1424/`) were kept.
+
 ## Known limits
 
 - The laboratory had no shared network folder, so each worker has a local datalake (the corpus is unpacked on every worker) and design A copies the index over HTTP. In design A only `w1` indexes.
 - The corpus is small (five books; 25 in the ingest runs).
-- Design B keeps one backup per partition: it tolerates one member loss at a time, not two.
+- Design B keeps one backup per partition: after losing one member it keeps the whole index, but there is an outage until the backups are promoted (4–13 s; 9,132 failed requests in `B-fault1-n3-r02`). Losing two members at once loses part of the index (`B-fault2-n5-r01`).
 - Throughput with 3 or more search nodes is limited by the load client (10 threads).
 
 ## Repository structure
