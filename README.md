@@ -168,7 +168,7 @@ The ingest runs download from Gutenberg into an empty datalake: `w1` the five co
 | Node-by-task matrix | `python scripts/report/node_task_matrix.py results/<RunId> [results/<RunId2> ...]` |
 | Discovery propagation (JDK only, no build) | `java scripts/search/PropagationProbe.java --gateway http://<gateway>:8080 --consul http://<gateway>:8500 --run-id <RunId> --query whale --rate 20 --out results`; type marks such as `kill w2` or `start w2` in its console and `end` to finish |
 
-Scenarios: `baseline` (healthy cluster), `fault1` (one search node killed during the load), `fault2` (two killed together), `freshness` (one book added during the load), `ingest` (empty datalake, 20 books downloaded during the load, one node killed), `propagation` (a node leaves, restarts and is killed), `roles` (workers with combined roles).
+Scenarios: `baseline` (healthy cluster), `fault1` (one search node killed during the load), `fault2` (two search nodes killed at nearly the same time: 0.2 s apart in A, 2.8 s apart in B), `freshness` (one book added during the load), `ingest` (empty datalake, 20 books downloaded during the load, one node killed), `propagation` (a node leaves, restarts and is killed), `roles` (workers with combined roles).
 
 ## Results
 
@@ -189,7 +189,7 @@ Raw results are in `results/<RunId>/`: `summary.json` and `requests.csv` from th
 
 Not used: `A-propagation-n3-r01` (wrong probe URL, every request 404) and `A-freshness-n3-r01` (the book was added before the load). Loads that failed because of the gateway were discarded and are not in the repository.
 
-**Missing logs.** The gateway logs of `A/B-baseline-n4-r01`, `A/B-baseline-n5-r01`, `A/B-fault2-n5-r01`, `A-ingest-n3-r01` and `B-roles1-n5-r01`/`r02` are empty (0 bytes): the log rotation between runs did not work on the gateway. For those runs the backend that answered every request is in the `backend` column of `requests.csv`, which is the search evidence of the node-by-task matrix. Of the 7 December worker logs only those of `w1` and `seed1` (`logs-PC-1424/`) were kept.
+**Missing logs.** The gateway logs of `A/B-baseline-n4-r01`, `A/B-baseline-n5-r01`, `A/B-fault2-n5-r01`, `A-ingest-n3-r01` and `B-roles1-n5-r01`/`r02` are empty (0 bytes): the gateway log was rotated correctly, but `lab-save.ps1` ran after the rotation and copied the new, empty `gateway.log` over the good copy in `results/<RunId>/`. For those runs the backend that answered every request is in the `backend` column of `requests.csv`, which is the search evidence of the node-by-task matrix. Of the 7 December worker logs only those of `w1` and `seed1` (`logs-PC-1424/`) were kept.
 
 ## Known limits
 
