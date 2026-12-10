@@ -3,7 +3,7 @@
 A distributed search engine for books from Project Gutenberg. One worker program can crawl, index and search; several workers run on different computers behind a gateway, and two index architectures are compared under load and under node failures.
 
 - **Report:** submitted through the virtual campus (PDF).
-- **Demonstration video:** TODO — unlisted YouTube link, *[Stage 3] Search Engine Project – Skimsearch (ULPGC)*.
+- **Demonstration video:** https://youtu.be/-xRacIhZXfM (unlisted on YouTube).
 
 ## Architecture
 
@@ -57,7 +57,7 @@ The gateway, Consul and Consul Template are supporting infrastructure, not worke
 | Python | 3.x (lab: 3.14) | load generator, measurement scripts, index copy in design A |
 | PowerShell | Windows PowerShell 5.1 | all scripts |
 | Hazelcast | 5.5.0 (embedded in `worker.jar`) | — |
-| Consul, Consul Template, Nginx | Consul 1.20.1 and Consul Template 0.39.1 (tested locally; the lab versions were not recorded), Nginx 1.26.3 | gateway computer only |
+| Consul, Consul Template, Nginx | Consul 1.20.1 (seen in the lab videos), Consul Template 0.39.1 (tested locally; the lab version was not recorded), Nginx 1.26.3 | gateway computer only |
 
 Network: every computer must reach the others on ports 5701 (Hazelcast) and 7003 (Search), and the gateway on 8080 (Nginx) and 8500 (Consul). In design A the search nodes also reach `w1` on 8000 (index files over HTTP), and in the freshness and ingest runs the second crawler `seed1` uses Hazelcast port 5702 on `w1`'s computer.
 
@@ -189,7 +189,7 @@ Raw results are in `results/<RunId>/`: `summary.json` and `requests.csv` from th
 
 Other evidence: `results/lab-check/` holds the output of `lab-check.ps1` on the laboratory computers (IP addresses and installed tools, taken before the setup).
 
-Not used: `A-propagation-n3-r01` (wrong probe URL, every request 404) and `A-freshness-n3-r01` (the book was added before the load). Loads that failed because of the gateway were discarded and are not in the repository.
+Not used: `A-propagation-n3-r01` (wrong probe URL, every request 404) and `A-freshness-n3-r01` (the book was added before the load). Loads that failed because of the gateway were discarded and are not in the repository. An earlier take of `B-propagation-n3-r01` (15:31 UTC) was repeated and overwritten: after w2 left, 305 of 1,586 requests failed; its requests are still in the gateway log of that run.
 
 **Missing logs.** The gateway logs of `A/B-baseline-n4-r01`, `A/B-baseline-n5-r01`, `A/B-fault2-n5-r01`, `A-ingest-n3-r01` and `B-roles1-n5-r01`/`r02` are empty (0 bytes): the gateway log was rotated correctly, but `lab-save.ps1` ran after the rotation and copied the new, empty `gateway.log` over the good copy in `results/<RunId>/`. For those runs the backend that answered every request is in the `backend` column of `requests.csv`, which is the search evidence of the node-by-task matrix. Of the 7 December worker logs only those of `w1` and `seed1` (`logs-PC-1424/`) were kept.
 
